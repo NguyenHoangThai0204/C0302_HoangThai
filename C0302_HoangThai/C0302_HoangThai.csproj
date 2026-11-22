@@ -12,6 +12,7 @@
     <EmbeddedResource Remove="Models\M0302\M0302SoKhamSucKhoeDinhKyTren18T\**;PDFDocuments\**" />
     <None Remove="Models\M0302\M0302SoKhamSucKhoeDinhKyTren18T\**;PDFDocuments\**" />
     <None Update="tessdata\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Data\tuvung.xlsx" />
   </ItemGroup>
 
   <ItemGroup>
