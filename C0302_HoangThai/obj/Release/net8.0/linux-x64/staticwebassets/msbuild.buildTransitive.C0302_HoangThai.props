@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../buildMultiTargeting/C0302_HoangThai.props" />
+</Project>

@@ -256,6 +256,30 @@ internal static class TesseractNative
             return NativeLibrary.Load(Path.Combine(directory, "tesseract50.dll"));
         }
 
+        if (OperatingSystem.IsMacOS())
+        {
+            string? environmentLibraryDirectory = Environment.GetEnvironmentVariable("OCR_LIBRARY_PATH");
+            foreach (string directory in new string?[]
+                     {
+                         environmentLibraryDirectory,
+                         "/opt/homebrew/lib",
+                         "/usr/local/lib",
+                         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".ocr-env", "lib")
+                     }.Where(path => !string.IsNullOrWhiteSpace(path)).Select(path => path!))
+            {
+                foreach (string fileName in new[]
+                         {
+                             "libtesseract.dylib",
+                             "libtesseract.5.dylib"
+                         })
+                {
+                    string path = Path.Combine(directory, fileName);
+                    if (File.Exists(path))
+                        return NativeLibrary.Load(path);
+                }
+            }
+        }
+
         return NativeLibrary.Load("libtesseract.so.5", assembly, searchPath);
     }
 

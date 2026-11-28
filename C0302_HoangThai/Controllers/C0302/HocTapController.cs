@@ -18,8 +18,14 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
     {
         var sample = cache.GetOrCreate("HocTap.SampleVocabulary", _ =>
         {
-            using var stream = typeof(HocTapController).Assembly
-                .GetManifestResourceStream("C0302_HoangThai.Data.tuvung.xlsx")!;
+            const string resourceName = "C0302_HoangThai.Data.tuvung.xlsx";
+            using var stream = typeof(HocTapController).Assembly.GetManifestResourceStream(resourceName);
+            if (stream is null)
+            {
+                logger.LogWarning("Không tìm thấy workbook từ vựng mẫu được nhúng: {ResourceName}", resourceName);
+                return new VocabularyList(string.Empty, []);
+            }
+
             return new VocabularyList(SampleName, ReadEntries(stream));
         });
         return View(sample);
