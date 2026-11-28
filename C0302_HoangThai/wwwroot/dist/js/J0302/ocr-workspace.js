@@ -10,6 +10,16 @@ const actions = loader.querySelector("[data-loader-actions]");
 const download = loader.querySelector("[data-loader-download]");
 const closeButton = loader.querySelector("[data-loader-close]");
 let busy = false;
+const cancelActiveJob = () => {
+    if (!busy) return;
+    fetch("/pdf-jobs/cancel", {
+        method: "POST",
+        keepalive: true,
+        cache: "no-store"
+    }).catch(() => {});
+};
+
+window.addEventListener("pagehide", cancelActiveJob);
 
 function showPageLoader(percent, detail, count = "") {
     if (!loader.open) loader.showModal();

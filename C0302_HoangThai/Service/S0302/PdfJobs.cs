@@ -11,30 +11,34 @@ public sealed class PdfJobInputException(string message) : Exception(message);
 public sealed class PdfJob
 {
     private PdfJobStatus status = new("queued", 5, "Đang chờ xử lý.");
+    private readonly CancellationTokenSource cancellation = new();
 
-    internal PdfJob(string directory) => Directory = directory;
+    internal PdfJob(string directory, string sessionId) => (Directory, SessionId) = (directory, sessionId);
 
     public Guid Id { get; } = Guid.NewGuid();
     public string Directory { get; }
+    public string SessionId { get; }
     public PdfJobStatus Status => Volatile.Read(ref status);
-    public CancellationToken StoppingToken { get; internal set; }
+    public CancellationToken StoppingToken => cancellation.Token;
     internal TaskCompletionSource<PdfJobOutput?> Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal DateTimeOffset ExpiresAt { get; set; } = DateTimeOffset.MaxValue;
 
     public void Report(int percent, string message)
     {
-        StoppingToken.ThrowIfCancellationRequested();
+        cancellation.Token.ThrowIfCancellationRequested();
         SetStatus(new("processing", percent, message));
     }
 
     public void ReportUnits(int completed, int total, string message, int startPercent = 10, int endPercent = 85)
     {
-        StoppingToken.ThrowIfCancellationRequested();
+        cancellation.Token.ThrowIfCancellationRequested();
         int percent = startPercent + (int)((long)(endPercent - startPercent) * completed / Math.Max(total, 1));
         SetStatus(new("processing", percent, message, completed, total));
     }
 
     internal void SetStatus(PdfJobStatus value) => Volatile.Write(ref status, value);
+    internal void Cancel() => cancellation.Cancel();
+    internal void DisposeCancellation() => cancellation.Dispose();
 
     public PdfJobOutput CreateZip(string source, string name)
     {
@@ -65,15 +69,21 @@ public sealed class PdfJobs(ILogger<PdfJobs> logger) : BackgroundService
     private readonly string root = Path.Combine(Path.GetTempPath(), "C0302-PdfJobs", Guid.NewGuid().ToString("N"));
     private readonly SemaphoreSlim slots = new(4, 4);
     private readonly ConcurrentDictionary<Guid, PdfJob> jobs = new();
+    private readonly ConcurrentDictionary<string, Guid> sessionJobs = new();
     private readonly Channel<WorkItem> queue = Channel.CreateUnbounded<WorkItem>(new UnboundedChannelOptions { SingleReader = true });
 
     public async Task<PdfJob?> SubmitAsync(
-        IReadOnlyList<IFormFile> files, Func<PdfJob, string[], PdfJobOutput> process, CancellationToken cancellationToken)
+        string sessionId,
+        IReadOnlyList<IFormFile> files,
+        Func<PdfJob, string[], PdfJobOutput> process,
+        CancellationToken cancellationToken)
     {
         if (!slots.Wait(0))
             return null;
 
-        var job = new PdfJob(Path.Combine(root, Guid.NewGuid().ToString("N")));
+        CancelSession(sessionId);
+
+        var job = new PdfJob(Path.Combine(root, Guid.NewGuid().ToString("N")), sessionId);
         var inputs = new string[files.Count];
         bool queued = false;
         try
@@ -88,6 +98,7 @@ public sealed class PdfJobs(ILogger<PdfJobs> logger) : BackgroundService
             }
 
             jobs[job.Id] = job;
+            sessionJobs[sessionId] = job.Id;
             queued = queue.Writer.TryWrite(new(job, inputs, process));
             return queued ? job : null;
         }
@@ -103,6 +114,25 @@ public sealed class PdfJobs(ILogger<PdfJobs> logger) : BackgroundService
     }
 
     public PdfJob? Find(Guid id) => jobs.GetValueOrDefault(id);
+
+    public void CancelSession(string sessionId)
+    {
+        if (!sessionJobs.TryRemove(sessionId, out Guid id))
+            return;
+
+        if (jobs.TryGetValue(id, out PdfJob? job))
+        {
+            job.Cancel();
+            job.SetStatus(new("failed", job.Status.Percent, "Phiên xử lý đã bị hủy."));
+        }
+    }
+
+    private void RemoveSessionJob(PdfJob job)
+    {
+        sessionJobs.TryGetValue(job.SessionId, out Guid currentId);
+        if (currentId == job.Id)
+            sessionJobs.TryRemove(job.SessionId, out _);
+    }
 
     internal static FileStream OpenResult(PdfJobOutput output) => new(
         output.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete,
@@ -136,7 +166,18 @@ public sealed class PdfJobs(ILogger<PdfJobs> logger) : BackgroundService
     private void Process(WorkItem item, CancellationToken stoppingToken)
     {
         var job = item.Job;
-        job.StoppingToken = stoppingToken;
+        if (job.StoppingToken.IsCancellationRequested)
+        {
+            job.SetStatus(new("failed", job.Status.Percent, "Phiên xử lý đã bị hủy."));
+            RemoveDirectory(job.Directory);
+            job.ExpiresAt = DateTimeOffset.UtcNow.Add(ResultLifetime);
+            job.Completion.TrySetResult(null);
+            RemoveSessionJob(job);
+            slots.Release();
+            job.DisposeCancellation();
+            return;
+        }
+
         PdfJobOutput? output = null;
         try
         {
@@ -169,7 +210,9 @@ public sealed class PdfJobs(ILogger<PdfJobs> logger) : BackgroundService
 
             job.ExpiresAt = DateTimeOffset.UtcNow.Add(ResultLifetime);
             job.Completion.TrySetResult(output);
+            RemoveSessionJob(job);
             slots.Release();
+            job.DisposeCancellation();
         }
     }
 

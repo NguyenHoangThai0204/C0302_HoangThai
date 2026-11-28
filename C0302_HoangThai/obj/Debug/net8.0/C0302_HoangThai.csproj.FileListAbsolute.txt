@@ -1,141 +1,397 @@
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\appsettings.Development.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\appsettings.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\C0302_HoangThai.staticwebassets.runtime.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\C0302_HoangThai.staticwebassets.endpoints.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\C0302_HoangThai.exe
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\C0302_HoangThai.deps.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\C0302_HoangThai.runtimeconfig.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\C0302_HoangThai.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\C0302_HoangThai.pdb
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Azure.Core.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Azure.Identity.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.Caching.Memory.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.Logging.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Identity.Client.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.ClientModel.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Drawing.Common.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Formats.Asn1.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.IO.Pipelines.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Memory.Data.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Runtime.Caching.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Security.Permissions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Text.Encodings.Web.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Text.Json.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.Windows.Extensions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.csproj.AssemblyReference.cache
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\rpswa.dswa.cache.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.GeneratedMSBuildEditorConfig.editorconfig
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.AssemblyInfoInputs.cache
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.AssemblyInfo.cs
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.csproj.CoreCompileInputs.cache
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.MvcApplicationPartsAssemblyInfo.cache
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.RazorAssemblyInfo.cache
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.RazorAssemblyInfo.cs
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\rjimswa.dswa.cache.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\scopedcss\bundle\C0302_HoangThai.styles.css
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\scopedcss\projectbundle\C0302_HoangThai.bundle.scp.css
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\staticwebassets.build.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\staticwebassets.build.json.cache
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\staticwebassets.development.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_Ho.38721DC0.Up2Date
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\refint\C0302_HoangThai.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.pdb
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.genruntimeconfig.cache
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\ref\C0302_HoangThai.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-Black.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-BlackItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-Bold.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-BoldItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-ExtraBold.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-ExtraBoldItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-ExtraLight.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-ExtraLightItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-Italic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-Light.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-LightItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-Medium.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-MediumItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-Regular.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-SemiBold.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-SemiBoldItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-Thin.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\Lato-ThinItalic.ttf
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\LatoFont\OFL.txt
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\ClosedXML.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\ClosedXML.Parser.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\ExcelNumberFormat.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\Newtonsoft.Json.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\QuestPDF.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\RBush.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\SixLabors.Fonts.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\System.IO.Packaging.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\linux-arm64\native\libQuestPdfSkia.so
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\linux-arm64\native\libqpdf.so
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\linux-musl-x64\native\libQuestPdfSkia.so
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\linux-musl-x64\native\libqpdf.so
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\linux-x64\native\libQuestPdfSkia.so
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\linux-x64\native\libqpdf.so
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\osx-arm64\native\libQuestPdfSkia.dylib
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\osx-arm64\native\libqpdf.dylib
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\osx-x64\native\libQuestPdfSkia.dylib
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\osx-x64\native\libqpdf.dylib
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x64\native\QuestPdfSkia.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x64\native\libgcc_s_seh-1.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x64\native\libstdc++-6.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x64\native\libwinpthread-1.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x64\native\qpdf.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x64\native\zlib1.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x86\native\QuestPdfSkia.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x86\native\libgcc_s_dw2-1.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x86\native\libstdc++-6.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x86\native\libwinpthread-1.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x86\native\qpdf.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\bin\Debug\net8.0\runtimes\win-x86\native\zlib1.dll
-D:\Sixos\C0302_HoangThai\C0302_HoangThai\obj\Debug\net8.0\C0302_HoangThai.sourcelink.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/appsettings.Development.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/appsettings.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.staticwebassets.runtime.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.staticwebassets.endpoints.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.exe
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.deps.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.runtimeconfig.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.pdb
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Azure.Core.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Azure.Identity.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.ClientModel.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Drawing.Common.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Formats.Asn1.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IO.Pipelines.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Memory.Data.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Runtime.Caching.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Security.Permissions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Text.Json.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Windows.Extensions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.csproj.AssemblyReference.cache
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/rpswa.dswa.cache.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.GeneratedMSBuildEditorConfig.editorconfig
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.AssemblyInfoInputs.cache
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.AssemblyInfo.cs
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.csproj.CoreCompileInputs.cache
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.MvcApplicationPartsAssemblyInfo.cache
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.RazorAssemblyInfo.cache
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.RazorAssemblyInfo.cs
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/rjimswa.dswa.cache.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/rjsmrazor.dswa.cache.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/bundle/C0302_HoangThai.styles.css
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/projectbundle/C0302_HoangThai.bundle.scp.css
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.build.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.build.json.cache
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.development.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.build.endpoints.json
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.upToDateCheck.txt
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_Ho.38721DC0.Up2Date
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/refint/C0302_HoangThai.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.pdb
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.genruntimeconfig.cache
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/ref/C0302_HoangThai.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-Black.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-BlackItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-Bold.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-BoldItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-ExtraBold.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-ExtraBoldItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-ExtraLight.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-ExtraLightItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-Italic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-Light.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-LightItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-Medium.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-MediumItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-Regular.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-SemiBold.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-SemiBoldItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-Thin.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/Lato-ThinItalic.ttf
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/LatoFont/OFL.txt
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ClosedXML.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ClosedXML.Parser.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/DocumentFormat.OpenXml.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/DocumentFormat.OpenXml.Framework.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ExcelNumberFormat.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Newtonsoft.Json.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/QuestPDF.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/RBush.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/SixLabors.Fonts.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IO.Packaging.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm64/native/libQuestPdfSkia.so
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm64/native/libqpdf.so
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-musl-x64/native/libQuestPdfSkia.so
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-musl-x64/native/libqpdf.so
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-x64/native/libQuestPdfSkia.so
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-x64/native/libqpdf.so
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-arm64/native/libQuestPdfSkia.dylib
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-arm64/native/libqpdf.dylib
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-x64/native/libQuestPdfSkia.dylib
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-x64/native/libqpdf.dylib
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/QuestPdfSkia.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/libgcc_s_seh-1.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/libstdc++-6.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/libwinpthread-1.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/qpdf.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/zlib1.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/QuestPdfSkia.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/libgcc_s_dw2-1.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/libstdc++-6.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/libwinpthread-1.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/qpdf.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/zlib1.dll
+D:/Sixos/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.sourcelink.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/appsettings.Development.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/appsettings.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.staticwebassets.runtime.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/tessdata/eng.traineddata
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.deps.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.runtimeconfig.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.pdb
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Azure.Core.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Azure.Identity.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/BouncyCastle.Cryptography.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ClosedXML.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ClosedXML.Parser.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Docnet.Core.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/DocumentFormat.OpenXml.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/DocumentFormat.OpenXml.Framework.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ExcelNumberFormat.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.barcodes.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.bouncy-castle-connector.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.forms.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.io.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.kernel.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.layout.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.pdfa.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.pdfua.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.sign.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.styledxmlparser.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.svg.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.bouncy-castle-adapter.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.commons.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.DotNet.PlatformAbstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyModel.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Newtonsoft.Json.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/RBush.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/SixLabors.Fonts.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.ClientModel.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Drawing.Common.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Formats.Asn1.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IO.Packaging.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IO.Pipelines.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Memory.Data.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Runtime.Caching.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Security.Permissions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Text.Json.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Windows.Extensions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm/native/pdfium.so
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm64/native/pdfium.so
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux/native/pdfium.so
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-arm64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-arm64/native/pdfium.dylib
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-x64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-x64/native/pdfium.dylib
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/pdfium.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/pdfium.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.csproj.AssemblyReference.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.GeneratedMSBuildEditorConfig.editorconfig
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.AssemblyInfoInputs.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.AssemblyInfo.cs
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.csproj.CoreCompileInputs.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.MvcApplicationPartsAssemblyInfo.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.RazorAssemblyInfo.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.RazorAssemblyInfo.cs
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.sourcelink.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.build.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.development.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.C0302_HoangThai.Microsoft.AspNetCore.StaticWebAssets.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.build.C0302_HoangThai.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.C0302_HoangThai.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.C0302_HoangThai.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.pack.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/bundle/C0302_HoangThai.styles.css
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/projectbundle/C0302_HoangThai.bundle.scp.css
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_Ho.38721DC0.Up2Date
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/refint/C0302_HoangThai.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.pdb
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.genruntimeconfig.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/ref/C0302_HoangThai.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/appsettings.Development.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/appsettings.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/tessdata/eng.traineddata
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.staticwebassets.runtime.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.deps.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.runtimeconfig.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/C0302_HoangThai.pdb
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Azure.Core.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Azure.Identity.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/BouncyCastle.Cryptography.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ClosedXML.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ClosedXML.Parser.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Docnet.Core.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/DocumentFormat.OpenXml.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/DocumentFormat.OpenXml.Framework.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/ExcelNumberFormat.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.barcodes.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.bouncy-castle-connector.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.forms.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.io.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.kernel.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.layout.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.pdfa.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.pdfua.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.sign.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.styledxmlparser.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.svg.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.bouncy-castle-adapter.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/itext.commons.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Data.SqlClient.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.DotNet.PlatformAbstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.DependencyModel.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.SqlServer.Server.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Microsoft.Win32.SystemEvents.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/Newtonsoft.Json.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/RBush.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/SixLabors.Fonts.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.ClientModel.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Configuration.ConfigurationManager.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Drawing.Common.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Formats.Asn1.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IO.Packaging.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.IO.Pipelines.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Memory.Data.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Runtime.Caching.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Security.Permissions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Text.Json.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/System.Windows.Extensions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm/native/pdfium.so
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux-arm64/native/pdfium.so
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/linux/native/pdfium.so
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-arm64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-arm64/native/pdfium.dylib
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-x64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/osx-x64/native/pdfium.dylib
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/pdfium.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/LICENSE
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/pdfium.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Data.SqlClient.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-arm/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/unix/lib/net6.0/System.Drawing.Common.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Drawing.Common.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Runtime.Caching.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Security.Cryptography.ProtectedData.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/bin/Debug/net8.0/runtimes/win/lib/net6.0/System.Windows.Extensions.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.csproj.AssemblyReference.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.GeneratedMSBuildEditorConfig.editorconfig
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.AssemblyInfoInputs.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.AssemblyInfo.cs
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.csproj.CoreCompileInputs.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.MvcApplicationPartsAssemblyInfo.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.RazorAssemblyInfo.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.RazorAssemblyInfo.cs
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.sourcelink.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.build.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.development.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.C0302_HoangThai.Microsoft.AspNetCore.StaticWebAssets.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.build.C0302_HoangThai.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.C0302_HoangThai.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.C0302_HoangThai.props
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/staticwebassets.pack.json
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/bundle/C0302_HoangThai.styles.css
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/scopedcss/projectbundle/C0302_HoangThai.bundle.scp.css
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_Ho.38721DC0.Up2Date
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/refint/C0302_HoangThai.dll
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.pdb
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/C0302_HoangThai.genruntimeconfig.cache
+/Users/trantien/Library/CloudStorage/OneDrive-Personal/0. Nguồn link code/C0302_HoangThai/C0302_HoangThai/obj/Debug/net8.0/ref/C0302_HoangThai.dll

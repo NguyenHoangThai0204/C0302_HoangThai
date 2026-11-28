@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/C0302_HoangThai.props" />
+</Project>
