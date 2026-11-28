@@ -41,12 +41,13 @@
     </section>
 
     <div class="study-workspace">
-        <section class="study-config" aria-labelledby="study-settings-title">
+        <section class="study-config" id="study-quiz-panel" aria-labelledby="study-settings-title">
             <div class="study-config-header">
-                <h2 id="study-settings-title">Cấu hình câu hỏi</h2>
+                <h2 id="study-settings-title">Chế độ học</h2>
                 <div class="study-tabs" role="group" aria-label="Chọn bộ từ vựng">
-                    <button class="study-tab active" type="button" data-study-group="Học" aria-pressed="true">Học</button>
-                    <button class="study-tab" type="button" data-study-group="Kiểm tra" aria-pressed="false">Kiểm tra</button>
+                    <button class="study-tab active" type="button" data-study-mode="quiz" data-study-group="Học" aria-pressed="true">Học</button>
+                    <button class="study-tab" type="button" data-study-mode="quiz" data-study-group="Kiểm tra" aria-pressed="false">Kiểm tra</button>
+                    <button class="study-tab" type="button" data-study-mode="words" aria-pressed="false">Học từ</button>
                 </div>
             </div>
             <form id="study-quiz-settings">
@@ -56,7 +57,7 @@
                         <select class="form-select" id="study-preset">
                             <option value="vi">Tiếng Việt → Tiếng Anh</option>
                             <option value="en">Tiếng Anh → Tiếng Việt</option>
-                            <option value="clues">Theo phiên âm và từ loại</option>
+                            <option value="clues">Kiểm tra: hiện F–H, nhập D–E</option>
                             <option value="custom" disabled>Tùy chỉnh</option>
                         </select>
                     </div>
@@ -122,6 +123,34 @@
         <section class="study-question study-summary" id="study-summary" aria-labelledby="study-summary-title" hidden>
             <h2 id="study-summary-title" tabindex="-1">Hoàn thành</h2>
             <p id="study-summary-score"></p>
+        </section>
+        <section class="study-question study-word-practice" id="study-word-mode" aria-labelledby="study-word-title" hidden>
+            <div class="study-progress-row">
+                <span id="study-word-progress" role="status"></span>
+                <progress id="study-word-progress-bar" aria-labelledby="study-word-progress"></progress>
+                <button class="btn btn-outline-secondary" id="study-word-toggle" type="button" aria-expanded="true">
+                    Ẩn dòng nhập
+                </button>
+            </div>
+            <div class="study-question-content">
+                <h2 id="study-word-title">Học từ theo thứ tự</h2>
+                <p class="study-word-note">Nhập từ tiếng Anh. Trả lời đúng mới mở từ tiếp theo.</p>
+                <div class="study-results">
+                    <table class="table table-vcenter study-table study-word-table">
+                        <thead>
+                            <tr>
+                                @foreach (var column in columns)
+                                {
+                                    <th scope="col">@column.Letter · @column.Label</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody id="study-word-rows"></tbody>
+                    </table>
+                </div>
+                <p class="study-feedback" id="study-word-status" role="status" hidden></p>
+                <button class="btn btn-primary" id="study-word-next-set" type="button" hidden>Bắt đầu bộ tiếp theo</button>
+            </div>
         </section>
     </div>
 

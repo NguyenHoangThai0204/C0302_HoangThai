@@ -337,7 +337,7 @@
             button.classList.toggle('active', active);
             button.setAttribute('aria-pressed', String(active));
         }
-        setPreset(group === 'Học' ? 'vi' : 'en');
+        setPreset(group === 'Học' ? 'vi' : 'clues');
     }
 
     function resetVocabulary() {
