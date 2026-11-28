@@ -3,32 +3,24 @@
 
     const byId = id => document.getElementById('study-' + id);
     const storageKey = 'c0302.hoctap.vocabulary.v1';
+    const sourceKey = 'c0302.hoctap.source';
     const initialData = JSON.parse(byId('initial-data').textContent);
-    const fields = [
-        ['english', 'Tiếng Anh', 'en'],
-        ['phonetics', 'Phiên âm'],
-        ['vietnameseReading', 'Cách đọc kiểu Việt'],
-        ['partOfSpeech', 'Từ loại'],
-        ['meaning', 'Nghĩa tiếng Việt']
-    ];
-    const partOfSpeechNames = new Map([
-        ['Danh từ', ['noun', 'n']],
-        ['Động từ', ['verb', 'v']],
-        ['Tính từ', ['adjective', 'adj', 'a']],
-        ['Trạng từ', ['adverb', 'adv', 'phó từ']],
-        ['Đại từ', ['pronoun', 'pron']],
-        ['Giới từ', ['preposition', 'prep']],
-        ['Liên từ', ['conjunction', 'conj']],
-        ['Thán từ', ['interjection', 'interj', 'int', 'cảm thán từ']],
-        ['Mạo từ', ['article', 'art']],
-        ['Từ hạn định', ['determiner', 'det']],
-        ['Số từ', ['numeral', 'num']],
-        ['Trợ động từ', ['auxiliary verb', 'aux']],
-        ['Động từ khuyết thiếu', ['modal verb', 'modal']],
-        ['Cụm động từ', ['phrasal verb']],
-        ['Cụm từ', ['phrase']],
-        ['Thành ngữ', ['idiom']]
-    ]);
+    const groupButtons = [...document.querySelectorAll('[data-study-group]')];
+    const roleInputs = [...document.querySelectorAll('[data-study-field]')];
+    const fields = {
+        english: { label: 'Tiếng Anh', lang: 'en' },
+        meaning: { label: 'Nghĩa tiếng Việt', lang: 'vi' },
+        phonetics: { label: 'Phiên âm IPA' },
+        vietnameseReading: { label: 'Cách đọc kiểu Việt', lang: 'vi' },
+        partOfSpeech: { label: 'Từ loại' }
+    };
+    const fieldNames = Object.keys(fields);
+    const clueFields = ['phonetics', 'vietnameseReading', 'partOfSpeech'];
+    const presets = {
+        vi: { english: 'answer', meaning: 'question' },
+        en: { english: 'question', meaning: 'answer' },
+        clues: { english: 'answer', meaning: 'answer', phonetics: 'show', vietnameseReading: 'show', partOfSpeech: 'show' }
+    };
     const extraMeanings = [
         'ông nội', 'bà ngoại', 'anh trai', 'người bạn', 'hàng xóm', 'đồng nghiệp',
         'con đường', 'cửa sổ', 'chiếc ghế', 'quyển sách', 'bầu trời', 'khu vườn',
@@ -41,28 +33,30 @@
             .replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
     }
 
-    const partOfSpeechAliases = new Map(
-        Array.from(partOfSpeechNames).flatMap(([label, aliases]) => [label, ...aliases]
-            .map(alias => [key(alias), label]))
-    );
-    const meaningKeys = value => [key(value), ...value.split(/[,;/\n]+/).map(key)].filter(Boolean);
+    function meaningKeys(value) {
+        return [key(value), ...value.split(/[,;/\n]+/).map(key)].filter(Boolean);
+    }
 
     function readSavedData() {
         try {
             const saved = JSON.parse(localStorage.getItem(storageKey));
-            if (typeof saved?.fileName === 'string' && saved.entries?.length &&
-                Array.isArray(saved.entries) && saved.entries.every(entry =>
-                    entry && fields.every(([name]) => typeof entry[name] === 'string') &&
-                    entry.english && entry.meaning)) {
-                return saved;
+            if (typeof saved?.fileName === 'string' && Array.isArray(saved.entries) &&
+                saved.entries.length && saved.entries.every(entry =>
+                    entry && fieldNames.every(name => typeof entry[name] === 'string') &&
+                    entry.english && entry.meaning &&
+                    (entry.group == null || groupButtons.some(button => button.dataset.studyGroup === entry.group)))) {
+                return { saved, active: localStorage.getItem(sourceKey) === 'import' };
             }
         } catch {
-            // Từ vựng mẫu vẫn dùng được khi trình duyệt chặn hoặc xóa bộ nhớ.
+            // Có thể dùng bộ mặc định khi bộ nhớ trình duyệt không khả dụng.
         }
-        return initialData;
+        return { saved: null, active: false };
     }
 
-    let vocabulary = readSavedData();
+    let { saved: importedVocabulary, active: usingImport } = readSavedData();
+    let vocabulary = usingImport ? importedVocabulary : initialData;
+    let selectedGroup = groupButtons[0].dataset.studyGroup;
+    let entries = [];
     let quiz = null;
 
     function setFeedback(element, message = '', kind = '') {
@@ -71,35 +65,46 @@
         element.hidden = !message;
     }
 
+    function setSource(useImport) {
+        usingImport = useImport;
+        vocabulary = usingImport ? importedVocabulary : initialData;
+        let saved = true;
+        try {
+            if (usingImport) localStorage.setItem(storageKey, JSON.stringify(importedVocabulary));
+            localStorage.setItem(sourceKey, usingImport ? 'import' : 'default');
+        } catch {
+            saved = false;
+        }
+        resetVocabulary();
+        return saved;
+    }
+
     function renderLookup() {
         const query = key(byId('search').value);
-        const matches = query
-            ? vocabulary.entries.map(entry => ({ entry, word: key(entry.english) }))
-                .filter(({ word }) => word.includes(query))
-                .sort((first, second) => {
-                    const rank = word => word === query ? 0 : word.startsWith(query) ? 1 : 2;
-                    return rank(first.word) - rank(second.word);
-                }).map(({ entry }) => entry)
-            : vocabulary.entries;
+        const matches = vocabulary.entries.map(entry => ({ entry, word: key(entry.english) }))
+            .filter(({ word }) => word.includes(query));
+        if (query) {
+            const rank = word => word === query ? 0 : Number(!word.startsWith(query)) + 1;
+            matches.sort((first, second) => rank(first.word) - rank(second.word));
+        }
         byId('result-count').textContent = matches.length
-            ? (query ? `Tìm thấy ${matches.length} kết quả` : `${matches.length} mục từ vựng`)
+            ? (query ? 'Tìm thấy ' + matches.length + ' kết quả' : matches.length + ' mục từ vựng')
             : 'Không tìm thấy từ tiếng Anh phù hợp.';
         const rows = document.createDocumentFragment();
-        for (const entry of matches) {
+        for (const { entry } of matches) {
             const row = document.createElement('tr');
-            for (const [name, , lang] of fields) {
+            for (const name of fieldNames) {
                 const cell = document.createElement(name === 'english' ? 'th' : 'td');
                 if (name === 'english') cell.scope = 'row';
-                if (lang) cell.lang = lang;
-                cell.textContent = entry[name] || '—';
+                if (fields[name].lang) cell.lang = fields[name].lang;
+                cell.textContent = entry[name];
                 row.append(cell);
             }
             rows.append(row);
         }
         byId('results-body').replaceChildren(rows);
-        const results = byId('results');
-        results.hidden = !matches.length;
-        results.scrollTop = 0;
+        byId('results').hidden = !matches.length;
+        byId('results').scrollTop = 0;
     }
 
     function shuffled(items) {
@@ -111,180 +116,94 @@
         return result;
     }
 
-    function meaningChoices(correct, entries, candidates) {
-        const correctKeys = new Set(entries.flatMap(entry => meaningKeys(entry.meaning)));
-        const used = new Set();
+    function getSettings() {
+        const roles = Object.fromEntries(roleInputs.map(input => [input.dataset.studyField, input.value]));
+        const prompts = fieldNames.filter(name => roles[name] === 'question');
+        const hints = fieldNames.filter(name => roles[name] === 'show');
+        const answers = fieldNames.filter(name => roles[name] === 'answer');
+        const visible = [...prompts, ...hints];
+        const multipleChoice = roles.english === 'question';
+        const gradeEnglishOnly = roles.english === 'answer' && roles.meaning === 'answer' &&
+            clueFields.every(name => visible.includes(name));
+        let error = '';
+        if (multipleChoice && roles.meaning !== 'answer') {
+            error = 'Chọn Trả lời cho cột E để hiện bốn đáp án tiếng Việt.';
+        } else if (roles.meaning === 'question' && roles.english !== 'answer') {
+            error = 'Chọn Trả lời cho cột D để nhập từ tiếng Anh.';
+        } else if (!visible.length) {
+            error = 'Chọn ít nhất một cột làm Câu hỏi hoặc đặt ở trạng thái Hiện.';
+        }
+        const graded = gradeEnglishOnly ? ['english'] : answers;
+        return { prompts, hints, answers, visible, graded, multipleChoice, gradeEnglishOnly, error };
+    }
+
+    function getQuestionPool(settings) {
+        if (settings.error) return [];
+        const pool = new Map();
+        for (const entry of entries) {
+            if (settings.prompts.some(name => !entry[name]) ||
+                settings.graded.some(name => !entry[name]) ||
+                !settings.visible.some(name => entry[name])) continue;
+            const clue = JSON.stringify(settings.visible.map(name => key(entry[name])));
+            if (!pool.has(clue)) pool.set(clue, []);
+            pool.get(clue).push(entry);
+        }
+        return [...pool.values()];
+    }
+
+    function meaningChoices(correct, alternatives, pools) {
+        const excluded = new Set(alternatives.flatMap(entry => meaningKeys(entry.meaning)));
         const options = [correct];
-        for (const candidate of candidates) {
-            const candidateKey = key(candidate);
-            if (used.has(candidateKey) || meaningKeys(candidate).some(value => correctKeys.has(value))) continue;
-            options.push(candidate);
-            used.add(candidateKey);
-            if (options.length === 4) break;
+        for (const pool of pools) {
+            const start = Math.floor(Math.random() * pool.length);
+            for (let offset = 0; offset < pool.length; offset++) {
+                const meaning = pool[(start + offset) % pool.length];
+                const keys = meaningKeys(meaning);
+                if (!keys.length || keys.some(value => excluded.has(value))) continue;
+                options.push(meaning);
+                if (options.length === 4) return shuffled(options);
+                keys.forEach(value => excluded.add(value));
+            }
         }
         return options;
     }
 
-    function getQuestionPool(mode) {
-        const field = mode === 'vi' ? 'meaning' : 'english';
-        const groups = new Map();
-        for (const entry of vocabulary.entries) {
-            const prompt = key(entry[field]);
-            if (!groups.has(prompt)) groups.set(prompt, []);
-            groups.get(prompt).push(entry);
+    function prepareQuestions(settings, size) {
+        const questions = [];
+        const pools = [];
+        const byEnglish = new Map();
+        if (settings.multipleChoice) {
+            pools.push(shuffled(entries.map(entry => entry.meaning)),
+                shuffled(vocabulary.entries.map(entry => entry.meaning)), extraMeanings);
+            for (const entry of vocabulary.entries) {
+                const english = key(entry.english);
+                if (!byEnglish.has(english)) byEnglish.set(english, []);
+                byEnglish.get(english).push(entry);
+            }
         }
-        return [...groups.values()].filter(entries => mode === 'vi' ||
-            meaningChoices(entries[0].meaning, entries, extraMeanings).length === 4 ||
-            meaningChoices(entries[0].meaning, entries, [
-                ...extraMeanings, ...vocabulary.entries.map(entry => entry.meaning)
-            ]).length === 4);
+        for (const matches of shuffled(getQuestionPool(settings))) {
+            const entry = matches[Math.floor(Math.random() * matches.length)];
+            const options = settings.multipleChoice
+                ? meaningChoices(entry.meaning, byEnglish.get(key(entry.english)), pools)
+                : [];
+            if (settings.multipleChoice && options.length !== 4) continue;
+            questions.push({ entry, matches, options });
+            if (questions.length >= size) break;
+        }
+        return questions;
     }
 
     function renderQuizNote() {
-        const count = getQuestionPool(byId('mode').value).length;
-        const size = Number(byId('size').value);
+        const settings = getSettings();
+        const count = getQuestionPool(settings).length;
+        const size = Number(byId('size').value) || count;
         byId('start').disabled = count === 0;
-        byId('quiz-note').textContent = count === 0
-            ? 'Danh sách hiện tại chưa đủ dữ liệu cho hướng luyện này.'
-            : count < size
-                ? `Có ${count} câu khác nhau. Các câu sẽ được xáo trộn và lặp theo lượt để đủ ${size} câu.`
-                : `${count} câu có thể luyện từ danh sách hiện tại.`;
+        byId('quiz-note').textContent = settings.error || (count
+            ? Math.min(count, size) + ' câu trong bộ ' + selectedGroup + '.' + (settings.gradeEnglishOnly ? ' Chỉ chấm cột D.' : '')
+            : 'Bộ này chưa có từ vựng phù hợp với cấu hình.');
     }
 
-    function renderQuestion() {
-        const entries = quiz.questions[quiz.index];
-        quiz.entry = entries[Math.floor(Math.random() * entries.length)];
-        quiz.answerMissed = false;
-        quiz.typeMissed = false;
-        quiz.acceptedTypes = [];
-        const isVietnamese = quiz.mode === 'vi';
-        const prompt = byId('prompt');
-        prompt.textContent = quiz.entry[isVietnamese ? 'meaning' : 'english'];
-        prompt.lang = quiz.mode;
-        byId('progress-label').textContent = `Câu ${quiz.index + 1} / ${quiz.questions.length}`;
-        byId('progress').max = quiz.questions.length;
-        byId('progress').value = quiz.index + 1;
-        byId('answer').value = '';
-        byId('answer-form').hidden = !isVietnamese;
-        byId('meaning-options').hidden = isVietnamese;
-        byId('word-details').hidden = true;
-        byId('type-form').hidden = true;
-        byId('next-question').hidden = true;
-        byId('reveal').hidden = false;
-        byId('reveal-type').hidden = false;
-        byId('part-of-speech').disabled = false;
-        byId('type-form').querySelector('button[type="submit"]').disabled = false;
-        setFeedback(byId('answer-status'));
-        setFeedback(byId('type-status'));
-
-        const choices = byId('meaning-options');
-        choices.replaceChildren();
-        if (!isVietnamese) {
-            const workbookMeanings = vocabulary.entries.map(entry => entry.meaning);
-            const candidates = [...shuffled(extraMeanings), ...shuffled(workbookMeanings)];
-            const options = meaningChoices(quiz.entry.meaning, entries, candidates);
-            for (const meaning of shuffled(options)) {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'btn btn-outline-primary';
-                button.textContent = meaning;
-                button.addEventListener('click', () => {
-                    if (meaning === quiz.entry.meaning) {
-                        finishTranslation([quiz.entry], false);
-                    } else {
-                        quiz.answerMissed = true;
-                        setFeedback(byId('answer-status'), 'Chưa đúng. Hãy chọn lại.', 'error');
-                    }
-                });
-                choices.append(button);
-            }
-        }
-        prompt.focus();
-    }
-
-    function renderDetails(showType) {
-        const details = byId('word-details');
-        details.replaceChildren();
-        for (const [name, label, lang] of fields) {
-            if (name === 'partOfSpeech' && !showType) continue;
-            const item = document.createElement('div');
-            const term = document.createElement('dt');
-            const value = document.createElement('dd');
-            term.textContent = label;
-            value.textContent = quiz.entry[name] || '—';
-            if (lang) value.lang = lang;
-            item.append(term, value);
-            details.append(item);
-        }
-        details.hidden = false;
-    }
-
-    function entryTypes(entry) {
-        return entry.partOfSpeech.split(/[,;/|\n]+/)
-            .map(type => type.trim().replace(/\.+$/, '')).filter(Boolean)
-            .map(type => partOfSpeechAliases.get(key(type)) || type);
-    }
-
-    function renderPartOfSpeech() {
-        const options = new Map(quiz.acceptedTypes.map(label => [key(label), label]));
-        const otherTypes = [...new Set(vocabulary.entries.flatMap(entryTypes))];
-        for (const label of [...shuffled(otherTypes), ...shuffled(partOfSpeechNames.keys())]) {
-            if (options.size >= 4) break;
-            if (!options.has(key(label))) options.set(key(label), label);
-        }
-        const select = byId('part-of-speech');
-        select.replaceChildren(new Option('Chọn từ loại', ''),
-            ...shuffled(options.values()).map(label => new Option(label, key(label))));
-        byId('type-form').hidden = false;
-        select.focus();
-    }
-
-    function enableNext() {
-        const next = byId('next-question');
-        next.textContent = quiz.index + 1 === quiz.questions.length ? 'Xem kết quả' : 'Câu tiếp theo';
-        next.hidden = false;
-        next.focus();
-    }
-
-    function finishTranslation(matches, revealed) {
-        quiz.entry = matches[0];
-        if (!revealed && !quiz.answerMissed) quiz.correct++;
-        byId('answer-form').hidden = true;
-        byId('reveal').hidden = true;
-        for (const button of byId('meaning-options').children) {
-            button.disabled = true;
-            if (button.textContent === quiz.entry.meaning) {
-                button.classList.replace('btn-outline-primary', 'btn-success');
-            }
-        }
-        setFeedback(byId('answer-status'), revealed ? 'Đáp án ở bên dưới.' : 'Chính xác!', revealed ? '' : 'success');
-        quiz.acceptedTypes = quiz.mode === 'vi' ? [...new Set(matches.flatMap(entryTypes))] : [];
-        renderDetails(!quiz.acceptedTypes.length);
-        if (quiz.acceptedTypes.length) {
-            quiz.typeQuestions++;
-            renderPartOfSpeech();
-        } else {
-            enableNext();
-        }
-    }
-
-    function finishType(revealed) {
-        if (!revealed && !quiz.typeMissed) quiz.typeCorrect++;
-        const types = quiz.acceptedTypes.join(' / ');
-        setFeedback(byId('type-status'), revealed ? `Từ loại là ${types}.` : `Chính xác! Từ loại là ${types}.`,
-            revealed ? '' : 'success');
-        byId('reveal-type').hidden = true;
-        byId('part-of-speech').disabled = true;
-        byId('type-form').querySelector('button[type="submit"]').disabled = true;
-        renderDetails(true);
-        enableNext();
-    }
-
-    function resetVocabulary() {
-        byId('file-summary').textContent = vocabulary.entries.length
-            ? `${vocabulary.fileName} · ${vocabulary.entries.length} mục từ vựng`
-            : 'Chưa có từ vựng. Hãy nhập file Excel để bắt đầu.';
-        renderLookup();
+    function updateSettings() {
         quiz = null;
         byId('question').hidden = true;
         byId('summary').hidden = true;
@@ -292,9 +211,178 @@
         renderQuizNote();
     }
 
+    function setPreset(name) {
+        for (const input of roleInputs) {
+            input.value = presets[name][input.dataset.studyField] || 'hide';
+        }
+        byId('preset').value = name;
+        updateSettings();
+    }
+
+    function renderFields(id, names, entry) {
+        const list = byId(id);
+        list.replaceChildren();
+        for (const name of names) {
+            const item = document.createElement('div');
+            const term = document.createElement('dt');
+            const value = document.createElement('dd');
+            term.textContent = fields[name].label;
+            value.textContent = entry[name];
+            if (fields[name].lang) value.lang = fields[name].lang;
+            item.append(term, value);
+            list.append(item);
+        }
+        list.hidden = !names.length;
+    }
+
+    function addAnswerInput(name) {
+        const label = document.createElement('label');
+        label.className = 'form-label';
+        label.htmlFor = 'study-answer-' + name;
+        label.textContent = fields[name].label;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = label.htmlFor;
+        input.name = name;
+        input.className = 'form-control';
+        input.autocomplete = 'off';
+        input.autocapitalize = 'off';
+        input.spellcheck = false;
+        input.required = true;
+        if (fields[name].lang) input.lang = fields[name].lang;
+        const item = document.createElement('div');
+        item.append(label, input);
+        return item;
+    }
+
+    function renderChoices(options, onlyAnswer) {
+        const choices = byId('choices');
+        choices.replaceChildren();
+        for (const [index, meaning] of options.entries()) {
+            if (onlyAnswer) {
+                const button = document.createElement('button');
+                button.className = 'btn btn-outline-primary';
+                button.type = 'button';
+                button.textContent = meaning;
+                button.addEventListener('click', () => checkAnswer({ meaning: key(meaning) }));
+                choices.append(button);
+                continue;
+            }
+            const input = document.createElement('input');
+            input.className = 'btn-check';
+            input.type = 'radio';
+            input.name = 'meaning';
+            input.id = 'study-choice-' + index;
+            input.value = meaning;
+            input.required = true;
+            const label = document.createElement('label');
+            label.className = 'btn btn-outline-primary';
+            label.htmlFor = input.id;
+            label.textContent = meaning;
+            choices.append(input, label);
+        }
+    }
+
+    function setNextButton() {
+        const next = byId('next-question');
+        next.textContent = quiz.index + 1 === quiz.questions.length ? 'Xem kết quả' : 'Câu tiếp theo';
+        next.hidden = false;
+    }
+
+    function renderQuestion(previousCorrect = false) {
+        const { settings, index, questions } = quiz;
+        const { entry, options } = questions[index];
+        const onlyChoice = settings.multipleChoice && settings.answers.length === 1;
+        quiz.missed = false;
+        byId('progress-label').textContent = 'Câu ' + (index + 1) + ' / ' + questions.length;
+        byId('progress').max = questions.length;
+        byId('progress').value = index + 1;
+        renderFields('prompts', settings.prompts, entry);
+        renderFields('visible-fields', settings.hints, entry);
+        renderFields('revealed-fields', [], entry);
+
+        byId('answer-fields').replaceChildren(...settings.answers
+            .filter(name => !(settings.multipleChoice && name === 'meaning')).map(addAnswerInput));
+        renderChoices(options, onlyChoice);
+        byId('meaning-options').hidden = !settings.multipleChoice;
+        byId('answer-form').hidden = !settings.answers.length;
+        byId('submit-answer').hidden = onlyChoice || !settings.answers.length;
+        byId('reveal').hidden = !settings.answers.length;
+        byId('reveal').textContent = selectedGroup === 'Học' ? 'Xem đáp án' : 'Bỏ qua câu này';
+        byId('next-question').hidden = true;
+        if (!settings.answers.length) setNextButton();
+        setFeedback(byId('answer-status'), previousCorrect ? 'Câu trước chính xác.' : '', 'success');
+        byId('progress-label').focus();
+    }
+
+    function nextQuestion(previousCorrect = false) {
+        quiz.index++;
+        if (quiz.index < quiz.questions.length) {
+            renderQuestion(previousCorrect);
+            return;
+        }
+        byId('question').hidden = true;
+        byId('summary').hidden = false;
+        byId('summary-score').textContent = quiz.settings.answers.length
+            ? 'Đúng ngay lần đầu ' + quiz.correct + ' / ' + quiz.questions.length + ' câu.'
+            : 'Đã xem ' + quiz.questions.length + ' mục từ vựng.';
+        byId('summary-title').focus();
+    }
+
+    function selectGroup(group) {
+        selectedGroup = group;
+        entries = vocabulary.entries.filter(entry => entry.group == null || entry.group === group);
+        for (const button of groupButtons) {
+            const active = button.dataset.studyGroup === group;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        }
+        setPreset(group === 'Học' ? 'vi' : 'en');
+    }
+
+    function resetVocabulary() {
+        byId('file-summary').textContent = vocabulary.entries.length
+            ? vocabulary.fileName + ' · ' + vocabulary.entries.length + ' mục từ vựng'
+            : 'Chưa có từ vựng. Hãy nhập file Excel để bắt đầu.';
+        byId('source').hidden = !importedVocabulary;
+        byId('source').textContent = usingImport ? 'Dùng bộ mặc định' : 'Dùng file đã nhập';
+        byId('search').value = '';
+        const available = vocabulary.entries.some(entry => entry.group == null || entry.group === selectedGroup);
+        selectGroup(available ? selectedGroup : vocabulary.entries[0]?.group || groupButtons[0].dataset.studyGroup);
+        renderLookup();
+    }
+
+    for (const button of groupButtons) {
+        button.addEventListener('click', () => {
+            const group = button.dataset.studyGroup;
+            if (group !== selectedGroup) selectGroup(group);
+        });
+    }
+    for (const input of roleInputs) {
+        input.addEventListener('change', () => {
+            const name = input.dataset.studyField;
+            if (input.value === 'question' && (name === 'english' || name === 'meaning')) {
+                byId(name === 'english' ? 'role-meaning' : 'role-english').value = 'answer';
+            }
+            byId('preset').value = 'custom';
+            updateSettings();
+        });
+    }
     byId('search').addEventListener('input', renderLookup);
-    byId('mode').addEventListener('change', renderQuizNote);
-    byId('size').addEventListener('change', renderQuizNote);
+    byId('source').addEventListener('click', () => {
+        setFeedback(byId('import-status'));
+        setSource(!usingImport);
+    });
+    byId('preset').addEventListener('change', event => setPreset(event.target.value));
+    byId('size').addEventListener('change', updateSettings);
+    byId('file').addEventListener('change', updateFileName);
+
+    function updateFileName() {
+        const file = byId('file');
+        const name = file.files[0]?.name || '';
+        byId('file-name').textContent = name || 'Chưa chọn file';
+        file.title = name;
+    }
 
     byId('import-form').addEventListener('submit', async event => {
         event.preventDefault();
@@ -316,19 +404,12 @@
             if (!response.ok || !data?.entries?.length) {
                 throw new Error(data?.message || 'Không nhập được file Excel. Hãy thử lại.');
             }
-            vocabulary = data;
-            let saved = true;
-            try {
-                localStorage.setItem(storageKey, JSON.stringify(data));
-            } catch {
-                saved = false;
-            }
-            byId('search').value = '';
-            resetVocabulary();
+            importedVocabulary = data;
+            const saved = setSource(true);
             form.reset();
-            setFeedback(status, saved ? `Đã nhập ${data.entries.length} mục từ vựng.`
-                : `Đã nhập ${data.entries.length} mục từ. Trình duyệt không lưu được danh sách sau khi tải lại trang.`,
-            saved ? 'success' : '');
+            updateFileName();
+            const message = 'Đã nhập ' + data.entries.length + ' mục từ vựng.';
+            setFeedback(status, saved ? message : message + ' Danh sách chỉ có trong lần mở trang này.', 'success');
         } catch (error) {
             setFeedback(status, error instanceof TypeError ? 'Không kết nối được để nhập Excel. Hãy thử lại.' : error.message, 'error');
         } finally {
@@ -339,66 +420,65 @@
 
     byId('quiz-settings').addEventListener('submit', event => {
         event.preventDefault();
-        const mode = byId('mode').value;
-        const size = Number(byId('size').value);
-        const pool = getQuestionPool(mode);
-        if (!pool.length) return;
-        const questions = [];
-        while (questions.length < size) {
-            const round = shuffled(pool);
-            if (round.length > 1 && round[0] === questions.at(-1)) {
-                [round[0], round[1]] = [round[1], round[0]];
-            }
-            questions.push(...round.slice(0, size - questions.length));
+        const settings = getSettings();
+        const questions = prepareQuestions(settings, Number(byId('size').value) || Infinity);
+        if (!questions.length) {
+            byId('quiz-note').textContent = settings.error || 'Bộ này chưa đủ dữ liệu để tạo câu hỏi.';
+            return;
         }
-        quiz = { mode, questions, index: 0, correct: 0, typeCorrect: 0, typeQuestions: 0 };
+        quiz = { settings, questions, index: 0, correct: 0, missed: false };
         byId('start').textContent = 'Bắt đầu lại';
         byId('question').hidden = false;
         byId('summary').hidden = true;
         renderQuestion();
+        byId('question').scrollIntoView({ block: 'nearest' });
     });
+
+    function checkAnswer(values) {
+        const { settings } = quiz;
+        const { entry, matches } = quiz.questions[quiz.index];
+        if (settings.answers.some(name => !values[name])) {
+            setFeedback(byId('answer-status'), 'Hãy điền đủ các ô trả lời.', 'error');
+            return;
+        }
+        const candidates = settings.multipleChoice ? [entry] : matches;
+        const correct = candidates.some(candidate => settings.graded.every(name => {
+            if (name === 'meaning' && !settings.multipleChoice) {
+                return meaningKeys(candidate.meaning).includes(values.meaning);
+            }
+            return key(candidate[name]) === values[name];
+        }));
+        if (!correct) {
+            quiz.missed = true;
+            setFeedback(byId('answer-status'), 'Chưa đúng. Hãy thử lại.', 'error');
+            return;
+        }
+        if (!quiz.missed) quiz.correct++;
+        nextQuestion(true);
+    }
 
     byId('answer-form').addEventListener('submit', event => {
         event.preventDefault();
-        const answer = key(byId('answer').value);
-        if (!answer) {
-            setFeedback(byId('answer-status'), 'Hãy nhập từ tiếng Anh.', 'error');
+        if (!quiz || event.currentTarget.hidden) return;
+        const answers = new FormData(event.currentTarget);
+        const values = Object.fromEntries(quiz.settings.answers.map(name => [name, key(answers.get(name) || '')]));
+        checkAnswer(values);
+    });
+
+    byId('reveal').addEventListener('click', () => {
+        if (selectedGroup !== 'Học') {
+            nextQuestion();
             return;
         }
-        const prompt = key(quiz.entry.meaning);
-        const matches = vocabulary.entries.filter(entry =>
-            key(entry.english) === answer && meaningKeys(entry.meaning).includes(prompt));
-        if (matches.length) {
-            finishTranslation(matches, false);
-        } else {
-            quiz.answerMissed = true;
-            setFeedback(byId('answer-status'), 'Chưa đúng. Hãy thử lại.', 'error');
-        }
+        byId('answer-form').hidden = true;
+        byId('submit-answer').hidden = true;
+        byId('reveal').hidden = true;
+        setFeedback(byId('answer-status'));
+        renderFields('revealed-fields', quiz.settings.answers, quiz.questions[quiz.index].entry);
+        setNextButton();
+        byId('next-question').focus();
     });
-    byId('reveal').addEventListener('click', () => finishTranslation([quiz.entry], true));
-    byId('type-form').addEventListener('submit', event => {
-        event.preventDefault();
-        if (quiz.acceptedTypes.some(label => key(label) === byId('part-of-speech').value)) {
-            finishType(false);
-        } else {
-            quiz.typeMissed = true;
-            setFeedback(byId('type-status'), 'Từ loại chưa đúng. Hãy chọn lại.', 'error');
-        }
-    });
-    byId('reveal-type').addEventListener('click', () => finishType(true));
-    byId('next-question').addEventListener('click', () => {
-        quiz.index++;
-        if (quiz.index < quiz.questions.length) {
-            renderQuestion();
-            return;
-        }
-        byId('question').hidden = true;
-        byId('summary').hidden = false;
-        byId('summary-score').textContent = `Dịch đúng ngay lần đầu ${quiz.correct} / ${quiz.questions.length} câu.`;
-        byId('summary-types').hidden = !quiz.typeQuestions;
-        byId('summary-types').textContent = `Chọn đúng từ loại ngay lần đầu ${quiz.typeCorrect} / ${quiz.typeQuestions} câu.`;
-        byId('summary-title').focus();
-    });
+    byId('next-question').addEventListener('click', () => nextQuestion());
 
     resetVocabulary();
 })();

@@ -11,7 +11,7 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
 {
     private const int MaxFileBytes = 5 * 1024 * 1024;
     private const int MaxExpandedBytes = 32 * 1024 * 1024;
-    private const string SampleName = "tuvung.xlsx";
+    private const string SampleName = "4.Vocabulary.xlsx";
 
     [HttpGet]
     public IActionResult Index()
@@ -59,7 +59,7 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
 
             var entries = ReadEntries(stream);
             if (entries.Count == 0)
-                return BadRequest(new { message = "Trang tính đầu tiên cần có từ tiếng Anh ở cột B và nghĩa tiếng Việt ở cột F." });
+                return BadRequest(new { message = "Trang tính đầu tiên cần có nhóm Học hoặc Kiểm tra ở cột C, từ tiếng Anh ở cột D và nghĩa tiếng Việt ở cột E (hoặc dùng mẫu cũ cột B–F)." });
 
             return Ok(new VocabularyList(fileName, entries));
         }
@@ -77,12 +77,21 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
         if (worksheet is null)
             return [];
 
-        return worksheet.RowsUsed()
-            .Select(row => new VocabularyEntry(
-                ReadCell(row.Cell(2)), ReadCell(row.Cell(3)), ReadCell(row.Cell(4)),
-                ReadCell(row.Cell(5)), ReadCell(row.Cell(6))))
-            .Where(entry => entry.English.Length > 0 && entry.Meaning.Length > 0)
-            .SkipWhile(IsHeader)
+        var rows = worksheet.RowsUsed().ToList();
+        var groupedLayout = rows.Any(row =>
+            IsHeader(ReadCell(row.Cell(4)), ReadCell(row.Cell(5))) ||
+            ReadGroup(row) is not null);
+
+        return rows.Select(row => groupedLayout
+                ? new VocabularyEntry(
+                    ReadCell(row.Cell(4)), ReadCell(row.Cell(6)), ReadCell(row.Cell(7)),
+                    ReadCell(row.Cell(8)), ReadCell(row.Cell(5)), ReadGroup(row))
+                : new VocabularyEntry(
+                    ReadCell(row.Cell(2)), ReadCell(row.Cell(3)), ReadCell(row.Cell(4)),
+                    ReadCell(row.Cell(5)), ReadCell(row.Cell(6))))
+            .Where(entry => (!groupedLayout || entry.Group is not null) &&
+                entry.English.Length > 0 && entry.Meaning.Length > 0 &&
+                !IsHeader(entry.English, entry.Meaning))
             .Distinct()
             .ToList();
     }
@@ -90,10 +99,17 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
     private static string ReadCell(IXLCell cell) =>
         (cell.HasFormula ? cell.CachedValue.ToString() : cell.GetString()).Trim();
 
-    private static bool IsHeader(VocabularyEntry entry)
+    private static string? ReadGroup(IXLRow row) => HeaderKey(ReadCell(row.Cell(3))) switch
     {
-        var english = HeaderKey(entry.English);
-        var meaning = HeaderKey(entry.Meaning);
+        "hoc" => "Học",
+        "kiemtra" => "Kiểm tra",
+        _ => null
+    };
+
+    private static bool IsHeader(string englishValue, string meaningValue)
+    {
+        var english = HeaderKey(englishValue);
+        var meaning = HeaderKey(meaningValue);
         return (english is "tuvung" or "tutienganh" or "tienganh" or "english" or "englishword" or "word" or "vocabulary")
             && (meaning is "nghiatiengviet" or "nghiaviet" or "nghiatv" or "nghia" or "tiengviet" or "vietnamese" or "vietnamesemeaning" or "meaning" or "translation");
     }

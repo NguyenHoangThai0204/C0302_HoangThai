@@ -1,6 +1,14 @@
 @model C0302_HoangThai.Models.M0302.VocabularyList
 @{
     ViewData["Title"] = "Học tập";
+    var columns = new[]
+    {
+        (Name: "english", Letter: "D", Label: "Tiếng Anh"),
+        (Name: "meaning", Letter: "E", Label: "Nghĩa tiếng Việt"),
+        (Name: "phonetics", Letter: "F", Label: "Phiên âm IPA"),
+        (Name: "vietnameseReading", Letter: "G", Label: "Cách đọc kiểu Việt"),
+        (Name: "partOfSpeech", Letter: "H", Label: "Từ loại")
+    };
 }
 
 @section Styles {
@@ -8,119 +16,137 @@
 }
 
 <main class="container-xl study-page" lang="vi">
-
-    <section class="card study-import" aria-labelledby="study-import-title">
-        <div>
-            <h2 id="study-import-title">Nhập từ vựng từ Excel</h2>
-            <p id="study-file-summary"></p>
+    <section class="study-import" aria-labelledby="study-import-title">
+        <div class="study-import-heading">
+            <i class="ti ti-file-spreadsheet study-import-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="study-import-title">Nhập từ vựng từ Excel</h2>
+                <p id="study-file-summary"></p>
+                <button class="study-source" id="study-source" type="button" hidden></button>
+            </div>
         </div>
         <form id="study-import-form" asp-controller="HocTap" asp-action="Import" method="post" enctype="multipart/form-data">
-            <div class="study-input-row">
-                <input class="form-control" type="file" id="study-file" name="excelFile" accept=".xlsx"
-                       aria-label="Chọn file Excel từ vựng" aria-describedby="study-import-help" required />
+            <div class="study-import-controls">
+                <label class="study-file-control" for="study-file">
+                    <input type="file" id="study-file" name="excelFile" accept=".xlsx"
+                           aria-label="Chọn file Excel từ vựng" aria-describedby="study-import-help" required />
+                    <span class="study-file-trigger" aria-hidden="true">Chọn file</span>
+                    <span class="study-file-name" id="study-file-name" aria-hidden="true">Chưa chọn file</span>
+                </label>
                 <button class="btn btn-primary" type="submit">Nhập Excel</button>
             </div>
-            <small id="study-import-help">Trang tính đầu tiên, cột B–F · File .xlsx tối đa 5 MB</small>
+            <small id="study-import-help">Trang tính đầu tiên, cột C–H hoặc mẫu cũ B–F · File .xlsx tối đa 5 MB</small>
         </form>
         <p class="study-feedback" id="study-import-status" role="status" hidden></p>
     </section>
 
-    <section class="card study-workspace">
-        <div class="nav nav-tabs study-tabs" role="tablist" aria-label="Học từ vựng">
-            <button class="nav-link active" id="study-lookup-tab" data-bs-toggle="tab" data-bs-target="#study-lookup"
-                    type="button" role="tab" aria-controls="study-lookup" aria-selected="true">Tra cứu</button>
-            <button class="nav-link" id="study-practice-tab" data-bs-toggle="tab" data-bs-target="#study-practice"
-                    type="button" role="tab" aria-controls="study-practice" aria-selected="false">Bài tập</button>
-        </div>
-
-        <div class="tab-content">
-            <section class="tab-pane show active" id="study-lookup" role="tabpanel" aria-labelledby="study-lookup-tab" tabindex="0">
-                <div class="study-panel">
-                    <h2>Tra cứu từ vựng</h2>
-                    <label class="form-label" for="study-search">Từ tiếng Anh</label>
-                    <input class="form-control study-search" type="search" id="study-search"
-                           placeholder="Ví dụ: sister" autocomplete="off" autocapitalize="off" spellcheck="false" />
-                    <p class="study-result-count" id="study-result-count" role="status"></p>
-                    <div class="study-results" id="study-results" role="region" aria-label="Kết quả tra cứu" tabindex="0">
-                        <table class="table table-vcenter study-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Tiếng Anh</th>
-                                    <th scope="col">Phiên âm</th>
-                                    <th scope="col">Cách đọc kiểu Việt</th>
-                                    <th scope="col">Từ loại</th>
-                                    <th scope="col">Nghĩa tiếng Việt</th>
-                                </tr>
-                            </thead>
-                            <tbody id="study-results-body"></tbody>
-                        </table>
+    <div class="study-workspace">
+        <section class="study-config" aria-labelledby="study-settings-title">
+            <div class="study-config-header">
+                <h2 id="study-settings-title">Cấu hình câu hỏi</h2>
+                <div class="study-tabs" role="group" aria-label="Chọn bộ từ vựng">
+                    <button class="study-tab active" type="button" data-study-group="Học" aria-pressed="true">Học</button>
+                    <button class="study-tab" type="button" data-study-group="Kiểm tra" aria-pressed="false">Kiểm tra</button>
+                </div>
+            </div>
+            <form id="study-quiz-settings">
+                <div class="study-presets">
+                    <div>
+                        <label class="form-label" for="study-preset">Mẫu luyện</label>
+                        <select class="form-select" id="study-preset">
+                            <option value="vi">Tiếng Việt → Tiếng Anh</option>
+                            <option value="en">Tiếng Anh → Tiếng Việt</option>
+                            <option value="clues">Theo phiên âm và từ loại</option>
+                            <option value="custom" disabled>Tùy chỉnh</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label" for="study-size">Số câu</label>
+                        <select class="form-select" id="study-size">
+                            <option value="all">Tất cả</option>
+                            <option value="20">Tối đa 20</option>
+                            <option value="40">Tối đa 40</option>
+                        </select>
                     </div>
                 </div>
-            </section>
-
-            <section class="tab-pane" id="study-practice" role="tabpanel" aria-labelledby="study-practice-tab" tabindex="0">
-                <div class="study-panel">
-                    <h2>Luyện từ vựng</h2>
-                    <form id="study-quiz-settings">
-                        <div class="study-settings">
+                <fieldset>
+                    <legend class="visually-hidden">Trạng thái của từng cột</legend>
+                    <div class="study-column-settings">
+                        @foreach (var column in columns)
+                        {
                             <div>
-                                <label class="form-label" for="study-mode">Hướng luyện</label>
-                                <select class="form-select" id="study-mode">
-                                    <option value="vi">Tiếng Việt → Tiếng Anh</option>
-                                    <option value="en">Tiếng Anh → Tiếng Việt</option>
+                                <label class="form-label study-column-label" for="study-role-@column.Name">
+                                    <span class="study-column-letter">@column.Letter</span> <span>@column.Label</span>
+                                </label>
+                                <select class="form-select" id="study-role-@column.Name" data-study-field="@column.Name">
+                                    <option value="question">Câu hỏi</option>
+                                    <option value="answer">Trả lời</option>
+                                    <option value="show">Hiện</option>
+                                    <option value="hide">Ẩn</option>
                                 </select>
                             </div>
-                            <div>
-                                <label class="form-label" for="study-size">Số câu</label>
-                                <select class="form-select" id="study-size">
-                                    <option value="20">20 câu</option>
-                                    <option value="40">40 câu</option>
-                                </select>
-                            </div>
-                            <button class="btn btn-primary" id="study-start" type="submit">Bắt đầu</button>
-                        </div>
-                        <p class="study-note" id="study-quiz-note"></p>
-                    </form>
-
-                    <div class="study-question" id="study-question" hidden>
-                        <div class="study-progress-row">
-                            <span id="study-progress-label"></span>
-                            <progress id="study-progress" aria-labelledby="study-progress-label"></progress>
-                        </div>
-                        <h3 id="study-prompt" tabindex="-1"></h3>
-                        <form id="study-answer-form" hidden>
-                            <label class="form-label" for="study-answer">Nhập từ tiếng Anh</label>
-                            <div class="study-input-row">
-                                <input class="form-control" id="study-answer" type="text" lang="en" autocomplete="off"
-                                       autocapitalize="off" spellcheck="false" required />
-                                <button class="btn btn-primary" type="submit">Kiểm tra</button>
-                            </div>
-                        </form>
-                        <div class="study-choices" id="study-meaning-options" role="group" aria-label="Chọn nghĩa tiếng Việt" hidden></div>
-                        <p class="study-feedback" id="study-answer-status" role="status" hidden></p>
-                        <button class="btn btn-link study-reveal" id="study-reveal" type="button">Xem đáp án</button>
-
-                        <dl class="study-details" id="study-word-details" aria-label="Thông tin từ vựng" hidden></dl>
-                        <form id="study-type-form" hidden>
-                            <label class="form-label" for="study-part-of-speech">Từ này thuộc từ loại nào?</label>
-                            <div class="study-input-row">
-                                <select class="form-select" id="study-part-of-speech" required></select>
-                                <button class="btn btn-primary" type="submit">Kiểm tra từ loại</button>
-                            </div>
-                            <p class="study-feedback" id="study-type-status" role="status" hidden></p>
-                            <button class="btn btn-link study-reveal" id="study-reveal-type" type="button">Xem từ loại</button>
-                        </form>
-                        <button class="btn btn-primary study-next" id="study-next-question" type="button" hidden>Câu tiếp theo</button>
+                        }
                     </div>
-                    <div class="study-question study-summary" id="study-summary" hidden>
-                        <h3 id="study-summary-title" tabindex="-1">Hoàn thành bài tập</h3>
-                        <p id="study-summary-score"></p>
-                        <p id="study-summary-types" hidden></p>
-                    </div>
+                </fieldset>
+                <div class="study-config-footer">
+                    <p class="study-note" id="study-quiz-note" role="status"></p>
+                    <button class="btn btn-primary" id="study-start" type="submit">Bắt đầu</button>
                 </div>
-            </section>
+            </form>
+        </section>
+
+        <section class="study-question" id="study-question" aria-labelledby="study-progress-label" hidden>
+            <div class="study-progress-row">
+                <span id="study-progress-label" tabindex="-1"></span>
+                <progress id="study-progress" aria-labelledby="study-progress-label"></progress>
+            </div>
+            <div class="study-question-content">
+                <dl class="study-details study-prompts" id="study-prompts" aria-label="Câu hỏi" hidden></dl>
+                <dl class="study-details study-hints" id="study-visible-fields" aria-label="Thông tin hiển thị" hidden></dl>
+                <form id="study-answer-form" hidden>
+                    <div id="study-answer-fields" class="study-answer-fields"></div>
+                    <fieldset id="study-meaning-options" hidden>
+                        <legend class="form-label">Chọn nghĩa tiếng Việt</legend>
+                        <div class="study-choices" id="study-choices"></div>
+                    </fieldset>
+                </form>
+                <p class="study-feedback" id="study-answer-status" role="status" hidden></p>
+                <dl class="study-details study-hints" id="study-revealed-fields" aria-label="Đáp án" hidden></dl>
+                <div class="study-question-actions">
+                    <button class="btn btn-primary" id="study-submit-answer" type="submit" form="study-answer-form" hidden>Kiểm tra đáp án</button>
+                    <button class="btn btn-primary" id="study-next-question" type="button" hidden>Câu tiếp theo</button>
+                    <button class="btn btn-outline-secondary" id="study-reveal" type="button" hidden>Xem đáp án</button>
+                </div>
+            </div>
+        </section>
+        <section class="study-question study-summary" id="study-summary" aria-labelledby="study-summary-title" hidden>
+            <h2 id="study-summary-title" tabindex="-1">Hoàn thành</h2>
+            <p id="study-summary-score"></p>
+        </section>
+    </div>
+
+    <details class="study-lookup">
+        <summary>Tra cứu từ vựng</summary>
+        <div>
+            <label class="form-label" for="study-search">Từ tiếng Anh</label>
+            <input class="form-control study-search" type="search" id="study-search"
+                   autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <p class="study-result-count" id="study-result-count" role="status"></p>
+            <div class="study-results" id="study-results" role="region" aria-label="Kết quả tra cứu" tabindex="0">
+                <table class="table table-vcenter study-table">
+                    <thead>
+                        <tr>
+                            @foreach (var column in columns)
+                            {
+                                <th scope="col">@column.Letter · @column.Label</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody id="study-results-body"></tbody>
+                </table>
+            </div>
         </div>
-    </section>
+    </details>
 </main>
 
 <script id="study-initial-data" type="application/json">@Json.Serialize(Model)</script>
