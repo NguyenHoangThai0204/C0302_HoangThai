@@ -5,8 +5,10 @@
     const storageKey = 'c0302.hoctap.vocabulary.v1';
     const sourceKey = 'c0302.hoctap.source';
     const initialData = JSON.parse(byId('initial-data').textContent);
+    const modeButtons = [...document.querySelectorAll('[data-study-mode]')];
     const groupButtons = [...document.querySelectorAll('[data-study-group]')];
     const roleInputs = [...document.querySelectorAll('[data-study-field]')];
+    const wordCells = document.querySelectorAll('[data-study-word-field]');
     const fields = {
         english: { label: 'Tiếng Anh', lang: 'en' },
         meaning: { label: 'Nghĩa tiếng Việt', lang: 'vi' },
@@ -15,6 +17,9 @@
         partOfSpeech: { label: 'Từ loại' }
     };
     const fieldNames = Object.keys(fields);
+    const wordSetSize = 20;
+    const compactLookup = window.matchMedia('(max-width: 600px)');
+    const compactLayout = window.matchMedia('(max-width: 767.98px)');
     const clueFields = ['phonetics', 'vietnameseReading', 'partOfSpeech'];
     const presets = {
         vi: { english: 'answer', meaning: 'question' },
@@ -58,6 +63,9 @@
     let selectedGroup = groupButtons[0].dataset.studyGroup;
     let entries = [];
     let quiz = null;
+    let mode = 'quiz';
+    let wordPractice = null;
+    let lookupPage = 0;
 
     function setFeedback(element, message = '', kind = '') {
         element.textContent = message;
@@ -90,13 +98,18 @@
         byId('result-count').textContent = matches.length
             ? (query ? 'Tìm thấy ' + matches.length + ' kết quả' : matches.length + ' mục từ vựng')
             : 'Không tìm thấy từ tiếng Anh phù hợp.';
+        const pageSize = compactLookup.matches ? 2 : 5;
+        const pageCount = Math.ceil(matches.length / pageSize);
+        lookupPage = Math.max(0, Math.min(lookupPage, pageCount - 1));
+        const start = lookupPage * pageSize;
         const rows = document.createDocumentFragment();
-        for (const { entry } of matches) {
+        for (const { entry } of matches.slice(start, start + pageSize)) {
             const row = document.createElement('tr');
             for (const name of fieldNames) {
                 const cell = document.createElement(name === 'english' ? 'th' : 'td');
                 if (name === 'english') cell.scope = 'row';
                 if (fields[name].lang) cell.lang = fields[name].lang;
+                cell.dataset.label = fields[name].label;
                 cell.textContent = entry[name];
                 row.append(cell);
             }
@@ -104,7 +117,10 @@
         }
         byId('results-body').replaceChildren(rows);
         byId('results').hidden = !matches.length;
-        byId('results').scrollTop = 0;
+        byId('lookup-pages').hidden = pageCount < 2;
+        byId('lookup-page').textContent = 'Trang ' + (lookupPage + 1) + ' / ' + pageCount;
+        byId('lookup-prev').disabled = lookupPage === 0;
+        byId('lookup-next').disabled = lookupPage + 1 >= pageCount;
     }
 
     function shuffled(items) {
@@ -114,6 +130,69 @@
             [result[index], result[swap]] = [result[swap], result[index]];
         }
         return result;
+    }
+
+    function resetWordPractice() {
+        const setSelect = byId('word-set');
+        const total = vocabulary.entries.length;
+        const setCount = Math.ceil(total / wordSetSize);
+        setSelect.replaceChildren(...Array.from({ length: setCount }, (_, index) => {
+            const size = Math.min(wordSetSize, total - index * wordSetSize);
+            return new Option('Bộ ' + (index + 1) + ' · ' + size + ' từ', String(index));
+        }));
+        setSelect.disabled = !setCount;
+        startWordSet(0);
+    }
+
+    function startWordSet(setIndex, focusInput = false) {
+        const start = setIndex * wordSetSize;
+        const words = shuffled(vocabulary.entries.slice(start, start + wordSetSize));
+        wordPractice = { setIndex, words, answered: 0 };
+        byId('word-set').value = String(setIndex);
+        setFeedback(byId('word-status'), words.length ? '' : 'Chưa có từ vựng để luyện.');
+        renderWordPractice(focusInput);
+    }
+
+    function renderWordPractice(focusInput = false) {
+        const { setIndex, words, answered } = wordPractice;
+        const word = words[answered];
+        const completed = words.length > 0 && !word;
+        const progress = byId('word-progress-bar');
+        byId('word-results').hidden = !word;
+        progress.hidden = !words.length;
+        progress.max = words.length || 1;
+        progress.value = answered;
+        byId('word-progress').textContent = words.length
+            ? 'Bộ ' + (setIndex + 1) + ' · ' + answered + ' / ' + words.length + ' từ đã đúng'
+            : 'Học từ vựng';
+        byId('word-submit').hidden = !word;
+        byId('word-toggle').hidden = !word;
+        byId('word-restart').hidden = !completed;
+        byId('word-next-set').hidden = !completed || (setIndex + 1) * wordSetSize >= vocabulary.entries.length;
+
+        for (const cell of wordCells) {
+            cell.textContent = word?.[cell.dataset.studyWordField] ?? '';
+        }
+        const english = byId('word-answer-english');
+        english.value = '';
+        english.removeAttribute('aria-invalid');
+        byId('word-answer-meaning').value = '';
+        if (focusInput && word) english.focus();
+    }
+
+    function selectMode(nextMode) {
+        mode = nextMode;
+        const quizActive = mode === 'quiz';
+        for (const button of modeButtons) {
+            const active = button.dataset.studyMode === mode && (!quizActive || button.dataset.studyGroup === selectedGroup);
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        }
+        byId('quiz-config').hidden = !quizActive;
+        byId('word-mode').hidden = mode !== 'words';
+        byId('lookup').hidden = mode !== 'lookup';
+        byId('question').hidden = !quizActive || !quiz || quiz.index === quiz.questions.length;
+        byId('summary').hidden = !quizActive || !quiz || quiz.index !== quiz.questions.length;
     }
 
     function getSettings() {
@@ -205,6 +284,7 @@
 
     function updateSettings() {
         quiz = null;
+        byId('quiz-config').open = true;
         byId('question').hidden = true;
         byId('summary').hidden = true;
         byId('start').textContent = 'Bắt đầu';
@@ -332,32 +412,62 @@
     function selectGroup(group) {
         selectedGroup = group;
         entries = vocabulary.entries.filter(entry => entry.group == null || entry.group === group);
-        for (const button of groupButtons) {
-            const active = button.dataset.studyGroup === group;
-            button.classList.toggle('active', active);
-            button.setAttribute('aria-pressed', String(active));
-        }
         setPreset(group === 'Học' ? 'vi' : 'clues');
     }
 
     function resetVocabulary() {
         byId('file-summary').textContent = vocabulary.entries.length
-            ? vocabulary.fileName + ' · ' + vocabulary.entries.length + ' mục từ vựng'
+            ? vocabulary.fileName + ' · ' + vocabulary.entries.length + ' từ'
             : 'Chưa có từ vựng. Hãy nhập file Excel để bắt đầu.';
         byId('source').hidden = !importedVocabulary;
         byId('source').textContent = usingImport ? 'Dùng bộ mặc định' : 'Dùng file đã nhập';
         byId('search').value = '';
+        lookupPage = 0;
         const available = vocabulary.entries.some(entry => entry.group == null || entry.group === selectedGroup);
         selectGroup(available ? selectedGroup : vocabulary.entries[0]?.group || groupButtons[0].dataset.studyGroup);
+        resetWordPractice();
+        selectMode(mode);
         renderLookup();
     }
 
-    for (const button of groupButtons) {
+    for (const button of modeButtons) {
         button.addEventListener('click', () => {
             const group = button.dataset.studyGroup;
-            if (group !== selectedGroup) selectGroup(group);
+            if (group && group !== selectedGroup) selectGroup(group);
+            selectMode(button.dataset.studyMode);
         });
     }
+
+    byId('word-set').addEventListener('change', event => startWordSet(Number(event.target.value), true));
+    byId('word-next-set').addEventListener('click', () => startWordSet(wordPractice.setIndex + 1, true));
+    byId('word-restart').addEventListener('click', () => startWordSet(wordPractice.setIndex, true));
+    byId('word-toggle').addEventListener('click', event => {
+        const example = byId('word-example');
+        example.hidden = !example.hidden;
+        event.currentTarget.textContent = example.hidden ? 'Hiện dòng mẫu' : 'Ẩn dòng mẫu';
+        event.currentTarget.setAttribute('aria-expanded', String(!example.hidden));
+    });
+    byId('word-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const { words, answered } = wordPractice;
+        const word = words[answered];
+        if (mode !== 'words' || !word) return;
+        const input = byId('word-answer-english');
+        const status = byId('word-status');
+        const answer = key(input.value);
+        if (answer !== key(word.english)) {
+            setFeedback(status, answer ? 'Tiếng Anh chưa đúng. Hãy nhập lại.' : 'Hãy nhập từ tiếng Anh.', 'error');
+            input.setAttribute('aria-invalid', 'true');
+            input.focus();
+            input.select();
+            return;
+        }
+        wordPractice.answered++;
+        const completed = wordPractice.answered === words.length;
+        setFeedback(status, completed ? 'Đã hoàn thành bộ từ vựng.' : 'Chính xác. Hãy nhập từ tiếp theo.', 'success');
+        renderWordPractice(!completed);
+        if (completed) (byId('word-next-set').hidden ? byId('word-restart') : byId('word-next-set')).focus();
+    });
     for (const input of roleInputs) {
         input.addEventListener('change', () => {
             const name = input.dataset.studyField;
@@ -368,7 +478,25 @@
             updateSettings();
         });
     }
-    byId('search').addEventListener('input', renderLookup);
+    byId('search').addEventListener('input', () => {
+        lookupPage = 0;
+        renderLookup();
+    });
+    byId('lookup-prev').addEventListener('click', () => {
+        lookupPage--;
+        renderLookup();
+    });
+    byId('lookup-next').addEventListener('click', () => {
+        lookupPage++;
+        renderLookup();
+    });
+    compactLookup.addEventListener('change', () => {
+        lookupPage = 0;
+        renderLookup();
+    });
+    const updateImportPanel = () => { byId('import-panel').open = !compactLayout.matches; };
+    compactLayout.addEventListener('change', updateImportPanel);
+    updateImportPanel();
     byId('source').addEventListener('click', () => {
         setFeedback(byId('import-status'));
         setSource(!usingImport);
@@ -380,7 +508,8 @@
     function updateFileName() {
         const file = byId('file');
         const name = file.files[0]?.name || '';
-        byId('file-name').textContent = name || 'Chưa chọn file';
+        byId('file-name').textContent = name;
+        byId('file-name').hidden = !name;
         file.title = name;
     }
 
@@ -408,7 +537,7 @@
             const saved = setSource(true);
             form.reset();
             updateFileName();
-            const message = 'Đã nhập ' + data.entries.length + ' mục từ vựng.';
+            const message = 'Đã nhập ' + data.entries.length + ' từ.';
             setFeedback(status, saved ? message : message + ' Danh sách chỉ có trong lần mở trang này.', 'success');
         } catch (error) {
             setFeedback(status, error instanceof TypeError ? 'Không kết nối được để nhập Excel. Hãy thử lại.' : error.message, 'error');
@@ -427,11 +556,11 @@
             return;
         }
         quiz = { settings, questions, index: 0, correct: 0, missed: false };
+        byId('quiz-config').open = false;
         byId('start').textContent = 'Bắt đầu lại';
         byId('question').hidden = false;
         byId('summary').hidden = true;
         renderQuestion();
-        byId('question').scrollIntoView({ block: 'nearest' });
     });
 
     function checkAnswer(values) {

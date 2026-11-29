@@ -15,41 +15,40 @@
     <link rel="stylesheet" href="~/dist/css/CSS0302/HocTap.css" asp-append-version="true" />
 }
 
-<main class="container-xl study-page" lang="vi">
-    <section class="study-import" aria-labelledby="study-import-title">
-        <div class="study-import-heading">
-            <i class="ti ti-file-spreadsheet study-import-icon" aria-hidden="true"></i>
-            <div>
-                <h2 id="study-import-title">Nhập từ vựng từ Excel</h2>
-                <p id="study-file-summary"></p>
-                <button class="study-source" id="study-source" type="button" hidden></button>
+<main class="study-page" lang="vi">
+    <aside class="study-sidebar" aria-label="Chế độ học và nguồn từ vựng">
+        <section class="study-navigation" aria-labelledby="study-navigation-title">
+            <h2 id="study-navigation-title">Chế độ học</h2>
+            <div class="study-tabs" role="group" aria-label="Chọn chế độ học">
+                <button class="study-tab active" type="button" data-study-mode="quiz" data-study-group="Học" aria-pressed="true">Học</button>
+                <button class="study-tab" type="button" data-study-mode="quiz" data-study-group="Kiểm tra" aria-pressed="false">Kiểm tra</button>
+                <button class="study-tab" type="button" data-study-mode="words" aria-pressed="false">Học từ</button>
             </div>
-        </div>
-        <form id="study-import-form" asp-controller="HocTap" asp-action="Import" method="post" enctype="multipart/form-data">
-            <div class="study-import-controls">
-                <label class="study-file-control" for="study-file">
-                    <input type="file" id="study-file" name="excelFile" accept=".xlsx"
-                           aria-label="Chọn file Excel từ vựng" aria-describedby="study-import-help" required />
-                    <span class="study-file-trigger" aria-hidden="true">Chọn file</span>
-                    <span class="study-file-name" id="study-file-name" aria-hidden="true">Chưa chọn file</span>
-                </label>
-                <button class="btn btn-primary" type="submit">Nhập Excel</button>
-            </div>
-            <small id="study-import-help">Trang tính đầu tiên, cột C–H hoặc mẫu cũ B–F · File .xlsx tối đa 5 MB</small>
-        </form>
-        <p class="study-feedback" id="study-import-status" role="status" hidden></p>
-    </section>
+            <button class="study-tab study-lookup-tab" type="button" data-study-mode="lookup" aria-pressed="false">Tra cứu từ vựng</button>
+        </section>
+        <details class="study-import" id="study-import-panel" open>
+            <summary>Nguồn từ vựng</summary>
+            <p id="study-file-summary"></p>
+            <button class="study-source" id="study-source" type="button" hidden></button>
+            <form id="study-import-form" asp-controller="HocTap" asp-action="Import" method="post" enctype="multipart/form-data">
+                <div class="study-import-controls">
+                    <label class="study-file-control" for="study-file">
+                        <input type="file" id="study-file" name="excelFile" accept=".xlsx"
+                               aria-label="Chọn file Excel từ vựng" aria-describedby="study-import-help" required />
+                        <span aria-hidden="true">Chọn file</span>
+                    </label>
+                    <button class="btn btn-primary" type="submit">Nhập Excel</button>
+                </div>
+                <p class="study-file-name" id="study-file-name" role="status" hidden></p>
+                <small id="study-import-help">.xlsx tối đa 5 MB. Trang đầu, cột C–H hoặc mẫu cũ B–F.</small>
+            </form>
+            <p class="study-feedback" id="study-import-status" role="status" hidden></p>
+        </details>
+    </aside>
 
     <div class="study-workspace">
-        <section class="study-config" id="study-quiz-panel" aria-labelledby="study-settings-title">
-            <div class="study-config-header">
-                <h2 id="study-settings-title">Chế độ học</h2>
-                <div class="study-tabs" role="group" aria-label="Chọn bộ từ vựng">
-                    <button class="study-tab active" type="button" data-study-mode="quiz" data-study-group="Học" aria-pressed="true">Học</button>
-                    <button class="study-tab" type="button" data-study-mode="quiz" data-study-group="Kiểm tra" aria-pressed="false">Kiểm tra</button>
-                    <button class="study-tab" type="button" data-study-mode="words" aria-pressed="false">Học từ</button>
-                </div>
-            </div>
+        <details class="study-config" id="study-quiz-config" open>
+            <summary>Cấu hình câu hỏi</summary>
             <form id="study-quiz-settings">
                 <div class="study-presets">
                     <div>
@@ -94,7 +93,7 @@
                     <button class="btn btn-primary" id="study-start" type="submit">Bắt đầu</button>
                 </div>
             </form>
-        </section>
+        </details>
 
         <section class="study-question" id="study-question" aria-labelledby="study-progress-label" hidden>
             <div class="study-progress-row">
@@ -127,42 +126,76 @@
         <section class="study-question study-word-practice" id="study-word-mode" aria-labelledby="study-word-title" hidden>
             <div class="study-progress-row">
                 <span id="study-word-progress" role="status"></span>
-                <progress id="study-word-progress-bar" aria-labelledby="study-word-progress"></progress>
-                <button class="btn btn-outline-secondary" id="study-word-toggle" type="button" aria-expanded="true">
-                    Ẩn dòng nhập
-                </button>
+                <progress id="study-word-progress-bar" aria-label="Số từ đã hoàn thành trong bộ"></progress>
             </div>
             <div class="study-question-content">
-                <h2 id="study-word-title">Học từ theo thứ tự</h2>
-                <p class="study-word-note">Nhập từ tiếng Anh. Trả lời đúng mới mở từ tiếp theo.</p>
-                <div class="study-results">
-                    <table class="table table-vcenter study-table study-word-table">
-                        <thead>
-                            <tr>
-                                @foreach (var column in columns)
-                                {
-                                    <th scope="col">@column.Letter · @column.Label</th>
-                                }
-                            </tr>
-                        </thead>
-                        <tbody id="study-word-rows"></tbody>
-                    </table>
+                <div class="study-word-toolbar">
+                    <h2 id="study-word-title">Học từ theo bộ</h2>
+                    <div class="study-word-set-control">
+                        <label class="form-label" for="study-word-set">Bộ từ vựng</label>
+                        <select class="form-select" id="study-word-set"></select>
+                    </div>
+                    <p class="study-note">Điền từ theo mẫu. Chỉ chấm tiếng Anh.</p>
                 </div>
-                <p class="study-feedback" id="study-word-status" role="status" hidden></p>
-                <button class="btn btn-primary" id="study-word-next-set" type="button" hidden>Bắt đầu bộ tiếp theo</button>
+                <form id="study-word-form" novalidate>
+                    <div class="study-results" id="study-word-results">
+                        <table class="table table-vcenter study-table study-word-table" aria-label="Dòng mẫu và dòng nhập lại">
+                            <thead>
+                                <tr>
+                                    @foreach (var column in columns)
+                                    {
+                                        <th scope="col">@column.Letter · @column.Label</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="study-word-example">
+                                    @foreach (var column in columns)
+                                    {
+                                        <td data-label="@column.Label" data-study-word-field="@column.Name" lang="@(column.Name == "english" ? "en" : null)"></td>
+                                    }
+                                </tr>
+                                <tr class="study-word-current">
+                                    @foreach (var column in columns)
+                                    {
+                                        if (column.Name is "english" or "meaning")
+                                        {
+                                            <td data-label="@column.Label">
+                                                <input class="form-control" type="text" id="study-word-answer-@column.Name"
+                                                       aria-label="Nhập @column.Label" lang="@(column.Name == "english" ? "en" : "vi")"
+                                                       autocomplete="off" autocapitalize="off" spellcheck="false"
+                                                       required="@(column.Name == "english")" />
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td data-label="@column.Label" data-study-word-field="@column.Name"></td>
+                                        }
+                                    }
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="study-question-actions">
+                        <button class="btn btn-primary" id="study-word-submit" type="submit">Kiểm tra tiếng Anh</button>
+                        <button class="btn btn-outline-secondary" id="study-word-toggle" type="button"
+                                aria-controls="study-word-example" aria-expanded="true">Ẩn dòng mẫu</button>
+                        <button class="btn btn-primary" id="study-word-next-set" type="button" hidden>Bắt đầu bộ tiếp theo</button>
+                        <button class="btn btn-outline-secondary" id="study-word-restart" type="button" hidden>Luyện lại bộ này</button>
+                    </div>
+                    <p class="study-feedback" id="study-word-status" role="status" hidden></p>
+                </form>
             </div>
         </section>
-    </div>
 
-    <details class="study-lookup">
-        <summary>Tra cứu từ vựng</summary>
-        <div>
+        <section class="study-lookup" id="study-lookup" aria-labelledby="study-lookup-title" hidden>
+            <h2 id="study-lookup-title">Tra cứu từ vựng</h2>
             <label class="form-label" for="study-search">Từ tiếng Anh</label>
             <input class="form-control study-search" type="search" id="study-search"
                    autocomplete="off" autocapitalize="off" spellcheck="false" />
             <p class="study-result-count" id="study-result-count" role="status"></p>
-            <div class="study-results" id="study-results" role="region" aria-label="Kết quả tra cứu" tabindex="0">
-                <table class="table table-vcenter study-table">
+            <div class="study-results" id="study-results">
+                <table class="table table-vcenter study-table" aria-label="Kết quả tra cứu">
                     <thead>
                         <tr>
                             @foreach (var column in columns)
@@ -174,8 +207,13 @@
                     <tbody id="study-results-body"></tbody>
                 </table>
             </div>
-        </div>
-    </details>
+            <nav class="study-lookup-pages" id="study-lookup-pages" aria-label="Trang kết quả" hidden>
+                <button class="btn btn-outline-secondary" id="study-lookup-prev" type="button">Trang trước</button>
+                <span id="study-lookup-page" role="status"></span>
+                <button class="btn btn-outline-secondary" id="study-lookup-next" type="button">Trang sau</button>
+            </nav>
+        </section>
+    </div>
 </main>
 
 <script id="study-initial-data" type="application/json">@Json.Serialize(Model)</script>
