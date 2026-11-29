@@ -6,9 +6,12 @@
     const sourceKey = 'c0302.hoctap.source';
     const initialData = JSON.parse(byId('initial-data').textContent);
     const modeButtons = [...document.querySelectorAll('[data-study-mode]')];
-    const groupButtons = [...document.querySelectorAll('[data-study-group]')];
+    const groupLists = document.querySelectorAll('[data-study-groups]');
+    const rapidGroup = 'Kiểm tra';
     const roleInputs = [...document.querySelectorAll('[data-study-field]')];
-    const wordCells = document.querySelectorAll('[data-study-word-field]');
+    const wordValues = document.querySelectorAll('[data-study-word-field]');
+    const englishSearch = byId('search-english');
+    const meaningSearch = byId('search-meaning');
     const fields = {
         english: { label: 'Tiếng Anh', lang: 'en' },
         meaning: { label: 'Nghĩa tiếng Việt', lang: 'vi' },
@@ -18,7 +21,7 @@
     };
     const fieldNames = Object.keys(fields);
     const wordSetSize = 20;
-    const compactLookup = window.matchMedia('(max-width: 600px)');
+    const lookupPageSize = 20;
     const compactLayout = window.matchMedia('(max-width: 767.98px)');
     const clueFields = ['phonetics', 'vietnameseReading', 'partOfSpeech'];
     const presets = {
@@ -42,6 +45,10 @@
         return [key(value), ...value.split(/[,;/\n]+/).map(key)].filter(Boolean);
     }
 
+    function groupLabel(group) {
+        return group === rapidGroup ? 'Học gấp' : group;
+    }
+
     function readSavedData() {
         try {
             const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -49,7 +56,7 @@
                 saved.entries.length && saved.entries.every(entry =>
                     entry && fieldNames.every(name => typeof entry[name] === 'string') &&
                     entry.english && entry.meaning &&
-                    (entry.group == null || groupButtons.some(button => button.dataset.studyGroup === entry.group)))) {
+                    (entry.group == null || (typeof entry.group === 'string' && entry.group.trim())))) {
                 return { saved, active: localStorage.getItem(sourceKey) === 'import' };
             }
         } catch {
@@ -60,10 +67,11 @@
 
     let { saved: importedVocabulary, active: usingImport } = readSavedData();
     let vocabulary = usingImport ? importedVocabulary : initialData;
-    let selectedGroup = groupButtons[0].dataset.studyGroup;
-    let entries = [];
+    const selectedGroups = { quiz: 'Học', words: 'Học' };
+    let quizEntries = [];
+    let wordEntries = [];
     let quiz = null;
-    let mode = 'quiz';
+    let mode = null;
     let wordPractice = null;
     let lookupPage = 0;
 
@@ -87,23 +95,38 @@
         return saved;
     }
 
+    function withoutVietnameseMarks(value) {
+        return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+    }
+
+    function lookupRank(value, query) {
+        if (!query) return 0;
+        if (value === query) return 0;
+        if (value.startsWith(query)) return 1;
+        return value.includes(query) ? 2 : Infinity;
+    }
+
     function renderLookup() {
-        const query = key(byId('search').value);
-        const matches = vocabulary.entries.map(entry => ({ entry, word: key(entry.english) }))
-            .filter(({ word }) => word.includes(query));
-        if (query) {
-            const rank = word => word === query ? 0 : Number(!word.startsWith(query)) + 1;
-            matches.sort((first, second) => rank(first.word) - rank(second.word));
-        }
+        const englishQuery = key(englishSearch.value);
+        const meaningQuery = withoutVietnameseMarks(key(meaningSearch.value));
+        const filtering = englishQuery || meaningQuery;
+        const matches = filtering
+            ? vocabulary.entries.map(entry => ({
+                entry,
+                rank: lookupRank(key(entry.english), englishQuery) +
+                    lookupRank(withoutVietnameseMarks(key(entry.meaning)), meaningQuery)
+            })).filter(({ rank }) => Number.isFinite(rank))
+                .sort((first, second) => first.rank - second.rank)
+                .map(({ entry }) => entry)
+            : vocabulary.entries;
         byId('result-count').textContent = matches.length
-            ? (query ? 'Tìm thấy ' + matches.length + ' kết quả' : matches.length + ' mục từ vựng')
-            : 'Không tìm thấy từ tiếng Anh phù hợp.';
-        const pageSize = compactLookup.matches ? 2 : 5;
-        const pageCount = Math.ceil(matches.length / pageSize);
+            ? (filtering ? 'Tìm thấy ' + matches.length + ' kết quả' : matches.length + ' mục từ vựng')
+            : 'Không tìm thấy từ vựng phù hợp.';
+        const pageCount = Math.ceil(matches.length / lookupPageSize);
         lookupPage = Math.max(0, Math.min(lookupPage, pageCount - 1));
-        const start = lookupPage * pageSize;
+        const start = lookupPage * lookupPageSize;
         const rows = document.createDocumentFragment();
-        for (const { entry } of matches.slice(start, start + pageSize)) {
+        for (const entry of matches.slice(start, start + lookupPageSize)) {
             const row = document.createElement('tr');
             for (const name of fieldNames) {
                 const cell = document.createElement(name === 'english' ? 'th' : 'td');
@@ -117,6 +140,7 @@
         }
         byId('results-body').replaceChildren(rows);
         byId('results').hidden = !matches.length;
+        byId('results').scrollTop = 0;
         byId('lookup-pages').hidden = pageCount < 2;
         byId('lookup-page').textContent = 'Trang ' + (lookupPage + 1) + ' / ' + pageCount;
         byId('lookup-prev').disabled = lookupPage === 0;
@@ -134,7 +158,7 @@
 
     function resetWordPractice() {
         const setSelect = byId('word-set');
-        const total = vocabulary.entries.length;
+        const total = wordEntries.length;
         const setCount = Math.ceil(total / wordSetSize);
         setSelect.replaceChildren(...Array.from({ length: setCount }, (_, index) => {
             const size = Math.min(wordSetSize, total - index * wordSetSize);
@@ -146,7 +170,7 @@
 
     function startWordSet(setIndex, focusInput = false) {
         const start = setIndex * wordSetSize;
-        const words = shuffled(vocabulary.entries.slice(start, start + wordSetSize));
+        const words = shuffled(wordEntries.slice(start, start + wordSetSize));
         wordPractice = { setIndex, words, answered: 0 };
         byId('word-set').value = String(setIndex);
         setFeedback(byId('word-status'), words.length ? '' : 'Chưa có từ vựng để luyện.');
@@ -168,10 +192,10 @@
         byId('word-submit').hidden = !word;
         byId('word-toggle').hidden = !word;
         byId('word-restart').hidden = !completed;
-        byId('word-next-set').hidden = !completed || (setIndex + 1) * wordSetSize >= vocabulary.entries.length;
+        byId('word-next-set').hidden = !completed || (setIndex + 1) * wordSetSize >= wordEntries.length;
 
-        for (const cell of wordCells) {
-            cell.textContent = word?.[cell.dataset.studyWordField] ?? '';
+        for (const value of wordValues) {
+            value.textContent = word?.[value.dataset.studyWordField] ?? '';
         }
         const english = byId('word-answer-english');
         english.value = '';
@@ -184,9 +208,19 @@
         mode = nextMode;
         const quizActive = mode === 'quiz';
         for (const button of modeButtons) {
-            const active = button.dataset.studyMode === mode && (!quizActive || button.dataset.studyGroup === selectedGroup);
+            const active = button.dataset.studyMode === mode;
             button.classList.toggle('active', active);
-            button.setAttribute('aria-pressed', String(active));
+            const state = button.dataset.studyMode === 'lookup' ? 'aria-pressed' : 'aria-expanded';
+            button.setAttribute(state, String(active));
+        }
+        for (const list of groupLists) {
+            const listMode = list.dataset.studyGroups;
+            list.hidden = listMode !== mode || !list.childElementCount;
+            for (const button of list.querySelectorAll('[data-study-group]')) {
+                const active = button.dataset.studyGroup === selectedGroups[listMode];
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', String(active));
+            }
         }
         byId('quiz-config').hidden = !quizActive;
         byId('word-mode').hidden = mode !== 'words';
@@ -219,7 +253,7 @@
     function getQuestionPool(settings) {
         if (settings.error) return [];
         const pool = new Map();
-        for (const entry of entries) {
+        for (const entry of quizEntries) {
             if (settings.prompts.some(name => !entry[name]) ||
                 settings.graded.some(name => !entry[name]) ||
                 !settings.visible.some(name => entry[name])) continue;
@@ -252,7 +286,7 @@
         const pools = [];
         const byEnglish = new Map();
         if (settings.multipleChoice) {
-            pools.push(shuffled(entries.map(entry => entry.meaning)),
+            pools.push(shuffled(quizEntries.map(entry => entry.meaning)),
                 shuffled(vocabulary.entries.map(entry => entry.meaning)), extraMeanings);
             for (const entry of vocabulary.entries) {
                 const english = key(entry.english);
@@ -276,9 +310,12 @@
         const settings = getSettings();
         const count = getQuestionPool(settings).length;
         const size = Number(byId('size').value) || count;
+        const group = groupLabel(selectedGroups.quiz);
+        const groupNote = group ? ' trong bộ ' + group : '';
         byId('start').disabled = count === 0;
         byId('quiz-note').textContent = settings.error || (count
-            ? Math.min(count, size) + ' câu trong bộ ' + selectedGroup + '.' + (settings.gradeEnglishOnly ? ' Chỉ chấm cột D.' : '')
+            ? Math.min(count, size) + ' câu' + groupNote + '.' +
+                (settings.gradeEnglishOnly ? ' Chỉ chấm cột D.' : '')
             : 'Bộ này chưa có từ vựng phù hợp với cấu hình.');
     }
 
@@ -388,7 +425,7 @@
         byId('answer-form').hidden = !settings.answers.length;
         byId('submit-answer').hidden = onlyChoice || !settings.answers.length;
         byId('reveal').hidden = !settings.answers.length;
-        byId('reveal').textContent = selectedGroup === 'Học' ? 'Xem đáp án' : 'Bỏ qua câu này';
+        byId('reveal').textContent = selectedGroups.quiz === rapidGroup ? 'Bỏ qua câu này' : 'Xem đáp án';
         byId('next-question').hidden = true;
         if (!settings.answers.length) setNextButton();
         setFeedback(byId('answer-status'), previousCorrect ? 'Câu trước chính xác.' : '', 'success');
@@ -409,10 +446,31 @@
         byId('summary-title').focus();
     }
 
-    function selectGroup(group) {
-        selectedGroup = group;
-        entries = vocabulary.entries.filter(entry => entry.group == null || entry.group === group);
-        setPreset(group === 'Học' ? 'vi' : 'clues');
+    function selectGroup(studyMode, group) {
+        selectedGroups[studyMode] = group;
+        const entries = vocabulary.entries.filter(entry => entry.group == null || entry.group === group);
+        if (studyMode === 'quiz') {
+            quizEntries = entries;
+            setPreset(group === rapidGroup ? 'clues' : 'vi');
+        } else {
+            wordEntries = entries;
+            resetWordPractice();
+        }
+    }
+
+    function renderGroupTabs(groups) {
+        for (const list of groupLists) {
+            const tabs = document.createDocumentFragment();
+            for (const group of groups) {
+                const button = document.createElement('button');
+                button.className = 'study-tab';
+                button.type = 'button';
+                button.dataset.studyGroup = group;
+                button.textContent = groupLabel(group);
+                tabs.append(button);
+            }
+            list.replaceChildren(tabs);
+        }
     }
 
     function resetVocabulary() {
@@ -421,20 +479,31 @@
             : 'Chưa có từ vựng. Hãy nhập file Excel để bắt đầu.';
         byId('source').hidden = !importedVocabulary;
         byId('source').textContent = usingImport ? 'Dùng bộ mặc định' : 'Dùng file đã nhập';
-        byId('search').value = '';
+        englishSearch.value = '';
+        meaningSearch.value = '';
         lookupPage = 0;
-        const available = vocabulary.entries.some(entry => entry.group == null || entry.group === selectedGroup);
-        selectGroup(available ? selectedGroup : vocabulary.entries[0]?.group || groupButtons[0].dataset.studyGroup);
-        resetWordPractice();
+        const groups = [...new Set(vocabulary.entries.map(entry => entry.group).filter(Boolean))];
+        for (const [studyMode, group] of Object.entries(selectedGroups)) {
+            selectGroup(studyMode, groups.includes(group) ? group : groups[0] ?? null);
+        }
+        renderGroupTabs(groups);
         selectMode(mode);
         renderLookup();
     }
 
     for (const button of modeButtons) {
         button.addEventListener('click', () => {
-            const group = button.dataset.studyGroup;
-            if (group && group !== selectedGroup) selectGroup(group);
-            selectMode(button.dataset.studyMode);
+            const nextMode = button.dataset.studyMode;
+            selectMode(mode === nextMode && nextMode !== 'lookup' ? null : nextMode);
+        });
+    }
+    for (const list of groupLists) {
+        const studyMode = list.dataset.studyGroups;
+        list.addEventListener('click', event => {
+            const button = event.target.closest('[data-study-group]');
+            if (!button || button.dataset.studyGroup === selectedGroups[studyMode]) return;
+            selectGroup(studyMode, button.dataset.studyGroup);
+            selectMode(studyMode);
         });
     }
 
@@ -478,20 +547,18 @@
             updateSettings();
         });
     }
-    byId('search').addEventListener('input', () => {
-        lookupPage = 0;
-        renderLookup();
-    });
+    for (const search of [englishSearch, meaningSearch]) {
+        search.addEventListener('input', () => {
+            lookupPage = 0;
+            renderLookup();
+        });
+    }
     byId('lookup-prev').addEventListener('click', () => {
         lookupPage--;
         renderLookup();
     });
     byId('lookup-next').addEventListener('click', () => {
         lookupPage++;
-        renderLookup();
-    });
-    compactLookup.addEventListener('change', () => {
-        lookupPage = 0;
         renderLookup();
     });
     const updateImportPanel = () => { byId('import-panel').open = !compactLayout.matches; };
@@ -595,7 +662,7 @@
     });
 
     byId('reveal').addEventListener('click', () => {
-        if (selectedGroup !== 'Học') {
+        if (selectedGroups.quiz === rapidGroup) {
             nextQuestion();
             return;
         }

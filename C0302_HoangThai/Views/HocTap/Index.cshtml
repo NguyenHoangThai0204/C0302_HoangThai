@@ -9,6 +9,11 @@
         (Name: "vietnameseReading", Letter: "G", Label: "Cách đọc kiểu Việt"),
         (Name: "partOfSpeech", Letter: "H", Label: "Từ loại")
     };
+    var studyModes = new[]
+    {
+        (Id: "quiz", Label: "KT Vocabulary", Panels: "study-quiz-config study-question study-summary"),
+        (Id: "words", Label: "Vocabulary", Panels: "study-word-mode")
+    };
 }
 
 @section Styles {
@@ -19,12 +24,18 @@
     <aside class="study-sidebar" aria-label="Chế độ học và nguồn từ vựng">
         <section class="study-navigation" aria-labelledby="study-navigation-title">
             <h2 id="study-navigation-title">Chế độ học</h2>
-            <div class="study-tabs" role="group" aria-label="Chọn chế độ học">
-                <button class="study-tab active" type="button" data-study-mode="quiz" data-study-group="Học" aria-pressed="true">Học</button>
-                <button class="study-tab" type="button" data-study-mode="quiz" data-study-group="Kiểm tra" aria-pressed="false">Kiểm tra</button>
-                <button class="study-tab" type="button" data-study-mode="words" aria-pressed="false">Học từ</button>
+            <div class="study-tabs">
+                @foreach (var studyMode in studyModes)
+                {
+                    <button class="study-tab study-main-tab" type="button"
+                            data-study-mode="@studyMode.Id" aria-controls="study-groups-@studyMode.Id @studyMode.Panels"
+                            aria-expanded="false">@studyMode.Label</button>
+                    <div class="study-subtabs" id="study-groups-@studyMode.Id" data-study-groups="@studyMode.Id"
+                         role="group" aria-label="Nhóm từ của @studyMode.Label" hidden></div>
+                }
             </div>
-            <button class="study-tab study-lookup-tab" type="button" data-study-mode="lookup" aria-pressed="false">Tra cứu từ vựng</button>
+            <button class="study-tab study-lookup-tab" type="button" data-study-mode="lookup"
+                    aria-controls="study-lookup" aria-pressed="false">Tra cứu từ vựng</button>
         </section>
         <details class="study-import" id="study-import-panel" open>
             <summary>Nguồn từ vựng</summary>
@@ -47,7 +58,7 @@
     </aside>
 
     <div class="study-workspace">
-        <details class="study-config" id="study-quiz-config" open>
+        <details class="study-config" id="study-quiz-config" open hidden>
             <summary>Cấu hình câu hỏi</summary>
             <form id="study-quiz-settings">
                 <div class="study-presets">
@@ -56,7 +67,7 @@
                         <select class="form-select" id="study-preset">
                             <option value="vi">Tiếng Việt → Tiếng Anh</option>
                             <option value="en">Tiếng Anh → Tiếng Việt</option>
-                            <option value="clues">Kiểm tra: hiện F–H, nhập D–E</option>
+                            <option value="clues">Học gấp · Hiện F–H, nhập D–E</option>
                             <option value="custom" disabled>Tùy chỉnh</option>
                         </select>
                     </div>
@@ -138,43 +149,37 @@
                     <p class="study-note">Điền từ theo mẫu. Chỉ chấm tiếng Anh.</p>
                 </div>
                 <form id="study-word-form" novalidate>
-                    <div class="study-results" id="study-word-results">
-                        <table class="table table-vcenter study-table study-word-table" aria-label="Dòng mẫu và dòng nhập lại">
-                            <thead>
-                                <tr>
-                                    @foreach (var column in columns)
-                                    {
-                                        <th scope="col">@column.Letter · @column.Label</th>
-                                    }
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr id="study-word-example">
-                                    @foreach (var column in columns)
-                                    {
-                                        <td data-label="@column.Label" data-study-word-field="@column.Name" lang="@(column.Name == "english" ? "en" : null)"></td>
-                                    }
-                                </tr>
-                                <tr class="study-word-current">
-                                    @foreach (var column in columns)
-                                    {
-                                        if (column.Name is "english" or "meaning")
-                                        {
-                                            <td data-label="@column.Label">
-                                                <input class="form-control" type="text" id="study-word-answer-@column.Name"
-                                                       aria-label="Nhập @column.Label" lang="@(column.Name == "english" ? "en" : "vi")"
-                                                       autocomplete="off" autocapitalize="off" spellcheck="false"
-                                                       required="@(column.Name == "english")" />
-                                            </td>
-                                        }
-                                        else
-                                        {
-                                            <td data-label="@column.Label" data-study-word-field="@column.Name"></td>
-                                        }
-                                    }
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div class="study-word-entry" id="study-word-results">
+                        <dl class="study-details study-word-pair study-word-example" id="study-word-example" aria-label="Dòng mẫu">
+                            @foreach (var column in columns.Take(2))
+                            {
+                                <div>
+                                    <dt>@column.Letter · @column.Label</dt>
+                                    <dd data-study-word-field="@column.Name" lang="@(column.Name == "english" ? "en" : "vi")"></dd>
+                                </div>
+                            }
+                        </dl>
+                        <dl class="study-details study-hints study-word-hints" aria-label="Thông tin từ vựng">
+                            @foreach (var column in columns.Skip(2))
+                            {
+                                <div>
+                                    <dt>@column.Letter · @column.Label</dt>
+                                    <dd data-study-word-field="@column.Name"></dd>
+                                </div>
+                            }
+                        </dl>
+                        <div class="study-word-pair study-word-inputs">
+                            @foreach (var column in columns.Take(2))
+                            {
+                                <div>
+                                    <label class="form-label" for="study-word-answer-@column.Name">Nhập @column.Label</label>
+                                    <input class="form-control" type="text" id="study-word-answer-@column.Name"
+                                           lang="@(column.Name == "english" ? "en" : "vi")"
+                                           autocomplete="off" autocapitalize="off" spellcheck="false"
+                                           required="@(column.Name == "english")" />
+                                </div>
+                            }
+                        </div>
                     </div>
                     <div class="study-question-actions">
                         <button class="btn btn-primary" id="study-word-submit" type="submit">Kiểm tra tiếng Anh</button>
@@ -190,11 +195,20 @@
 
         <section class="study-lookup" id="study-lookup" aria-labelledby="study-lookup-title" hidden>
             <h2 id="study-lookup-title">Tra cứu từ vựng</h2>
-            <label class="form-label" for="study-search">Từ tiếng Anh</label>
-            <input class="form-control study-search" type="search" id="study-search"
-                   autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <div class="study-lookup-filters">
+                <div>
+                    <label class="form-label" for="study-search-english">Từ tiếng Anh</label>
+                    <input class="form-control" type="search" id="study-search-english" lang="en"
+                           autocomplete="off" autocapitalize="off" spellcheck="false" />
+                </div>
+                <div>
+                    <label class="form-label" for="study-search-meaning">Nghĩa tiếng Việt</label>
+                    <input class="form-control" type="search" id="study-search-meaning"
+                           autocomplete="off" autocapitalize="off" spellcheck="false" />
+                </div>
+            </div>
             <p class="study-result-count" id="study-result-count" role="status"></p>
-            <div class="study-results" id="study-results">
+            <div class="study-results" id="study-results" role="region" aria-label="Kết quả tra cứu" tabindex="0">
                 <table class="table table-vcenter study-table" aria-label="Kết quả tra cứu">
                     <thead>
                         <tr>

@@ -2,6 +2,7 @@ using C0302_HoangThai.Models.M0302;
 using ClosedXML.Excel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 
@@ -59,7 +60,7 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
 
             var entries = ReadEntries(stream);
             if (entries.Count == 0)
-                return BadRequest(new { message = "Trang tính đầu tiên cần có nhóm Học hoặc Kiểm tra ở cột C, từ tiếng Anh ở cột D và nghĩa tiếng Việt ở cột E (hoặc dùng mẫu cũ cột B–F)." });
+                return BadRequest(new { message = "Trang tính đầu tiên cần có tên nhóm ở cột C, từ tiếng Anh ở cột D và nghĩa tiếng Việt ở cột E (hoặc dùng mẫu cũ cột B–F)." });
 
             return Ok(new VocabularyList(fileName, entries));
         }
@@ -78,9 +79,10 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
             return [];
 
         var rows = worksheet.RowsUsed().ToList();
-        var groupedLayout = rows.Any(row =>
-            IsHeader(ReadCell(row.Cell(4)), ReadCell(row.Cell(5))) ||
-            ReadGroup(row) is not null);
+        var hasLegacyEntries = rows.Any(row => ReadCell(row.Cell(2)).Length > 0 && ReadCell(row.Cell(6)).Length > 0);
+        var groupedLayout = rows.Any(row => IsHeader(ReadCell(row.Cell(4)), ReadCell(row.Cell(5)))) ||
+            (!rows.Any(row => IsHeader(ReadCell(row.Cell(2)), ReadCell(row.Cell(6)))) &&
+             rows.Any(row => IsGroupedDataRow(row, hasLegacyEntries)));
 
         return rows.Select(row => groupedLayout
                 ? new VocabularyEntry(
@@ -99,12 +101,31 @@ public class HocTapController(IMemoryCache cache, ILogger<HocTapController> logg
     private static string ReadCell(IXLCell cell) =>
         (cell.HasFormula ? cell.CachedValue.ToString() : cell.GetString()).Trim();
 
-    private static string? ReadGroup(IXLRow row) => HeaderKey(ReadCell(row.Cell(3))) switch
+    private static bool IsGroupedDataRow(IXLRow row, bool hasLegacyEntries)
     {
-        "hoc" => "Học",
-        "kiemtra" => "Kiểm tra",
-        _ => null
-    };
+        var group = ReadCell(row.Cell(3));
+        return KnownGroup(group) is not null ||
+            (group.Length > 0 && ReadCell(row.Cell(4)).Length > 0 && ReadCell(row.Cell(5)).Length > 0 &&
+             (!hasLegacyEntries || ReadCell(row.Cell(7)).Length > 0 || ReadCell(row.Cell(8)).Length > 0));
+    }
+
+    private static string? ReadGroup(IXLRow row)
+    {
+        var group = ReadCell(row.Cell(3)).Normalize();
+        return group.Length == 0 ? null : KnownGroup(group) ?? group;
+    }
+
+    private static string? KnownGroup(string group)
+    {
+        var key = string.Concat(group.ToLowerInvariant().Normalize(NormalizationForm.FormD)
+            .Where(character => !char.IsWhiteSpace(character) && char.GetUnicodeCategory(character) != UnicodeCategory.NonSpacingMark));
+        return key switch
+        {
+            "hoc" => "Học",
+            "kiemtra" or "hocgap" => "Kiểm tra",
+            _ => null
+        };
+    }
 
     private static bool IsHeader(string englishValue, string meaningValue)
     {
