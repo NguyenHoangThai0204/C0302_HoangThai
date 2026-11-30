@@ -10,7 +10,7 @@ using System.IO.Compression;
 
 namespace C0302_HoangThai.Controllers.C0302
 {
-    public class ExcelController(SpreadsheetDownloads downloads) : Controller
+    public class ExcelController(SpreadsheetDownloads downloads, ILogger<ExcelController> logger) : Controller
     {
         // GET: Excel/Upload
         [HttpGet]
@@ -170,6 +170,122 @@ namespace C0302_HoangThai.Controllers.C0302
             {
                 ViewBag.Error = $"Lỗi xử lý file: {ex.Message}";
                 return View();
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult SumRows(IFormFile? sumFile, string? groupColumns, string? sumColumn)
+        {
+            ViewBag.GroupColumns = groupColumns;
+            ViewBag.SumColumn = sumColumn;
+
+            if (sumFile is null || sumFile.Length == 0)
+                return SumRowsError("Vui lòng chọn file Excel có dữ liệu.");
+
+            if (!Path.GetExtension(sumFile.FileName).Equals(".xlsx", StringComparison.OrdinalIgnoreCase))
+                return SumRowsError("Chỉ chấp nhận file Excel (.xlsx).");
+
+            var keyColumns = (groupColumns ?? "").Split('&').Select(GetColumnNumber).ToArray();
+            if (keyColumns.Any(column => column == 0))
+                return SumRowsError("Nhập chữ cái của các cột nối, cách nhau bằng dấu &, ví dụ A&B&C.");
+
+            int totalColumn = GetColumnNumber(sumColumn ?? "");
+            if (totalColumn == 0)
+                return SumRowsError("Nhập một cột cần sum, ví dụ C.");
+
+            try
+            {
+                using var input = sumFile.OpenReadStream();
+                using var workbook = new XLWorkbook(input);
+                var sheet = workbook.Worksheets.FirstOrDefault();
+                var lastColumn = sheet?.LastColumnUsed();
+                if (sheet is null || lastColumn is null)
+                    return SumRowsError("File Excel không có dữ liệu.");
+
+                if (totalColumn > lastColumn.ColumnNumber() || keyColumns.Any(column => column > lastColumn.ColumnNumber()))
+                    return SumRowsError($"Cột đã nhập vượt quá cột cuối có dữ liệu ({lastColumn.ColumnLetter()}).");
+
+                var rows = sheet.RowsUsed().Where(row => row.RowNumber() > 1).ToList();
+                if (rows.Count == 0)
+                    return SumRowsError("Không có dữ liệu từ hàng 2 trở đi.");
+
+                var groups = rows.GroupBy(
+                    row => keyColumns.Select(column => row.Cell(column).Value).ToArray(),
+                    new ExcelRowKeyComparer());
+                var totals = new List<(int RowNumber, double Total)>();
+                var duplicateRows = new List<int>();
+
+                foreach (var group in groups)
+                {
+                    int firstRow = group.First().RowNumber();
+                    double total = 0;
+                    foreach (var row in group)
+                    {
+                        var cell = row.Cell(totalColumn);
+                        var value = cell.Value;
+                        if (value.IsNumber)
+                            total += value.GetNumber();
+                        else if (!value.IsBlank && !(value.IsText && value.GetText().Length == 0))
+                            return SumRowsError($"Ô {cell.Address} phải là số hoặc để trống.");
+
+                        if (row.RowNumber() != firstRow)
+                            duplicateRows.Add(row.RowNumber());
+                    }
+
+                    if (!double.IsFinite(total))
+                        return SumRowsError($"Tổng của nhóm tại hàng {firstRow} vượt phạm vi số của Excel.");
+
+                    if (group.Skip(1).Any())
+                        totals.Add((firstRow, total));
+                }
+
+                // Đọc mọi khóa và giá trị trước khi sửa ô hoặc đổi số hàng.
+                foreach (var (rowNumber, total) in totals)
+                    sheet.Cell(rowNumber, totalColumn).Value = total;
+
+                foreach (int rowNumber in duplicateRows.OrderByDescending(rowNumber => rowNumber))
+                    sheet.Row(rowNumber).Delete();
+
+                using var output = new MemoryStream();
+                workbook.SaveAs(output);
+                var fileName = $"{Path.GetFileNameWithoutExtension(sumFile.FileName)}_sum.xlsx";
+                return File(output.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Không thể gộp các dòng trong file Excel.");
+                return SumRowsError("Không thể xử lý file Excel. Kiểm tra file có mở được bằng Excel rồi thử lại.");
+            }
+        }
+
+        private IActionResult SumRowsError(string message)
+        {
+            ViewBag.SumError = message;
+            return View(nameof(Upload));
+        }
+
+        private static int GetColumnNumber(string input)
+        {
+            var letters = input.Trim();
+            if (letters.Length is < 1 or > 3 || !letters.All(char.IsAsciiLetter))
+                return 0;
+
+            int column = letters.ToUpperInvariant().Aggregate(0, (number, letter) => number * 26 + letter - 'A' + 1);
+            return column <= XLHelper.MaxColumnNumber ? column : 0;
+        }
+
+        private sealed class ExcelRowKeyComparer : IEqualityComparer<XLCellValue[]>
+        {
+            public bool Equals(XLCellValue[]? left, XLCellValue[]? right) =>
+                left is not null && right is not null && left.AsSpan().SequenceEqual(right);
+
+            public int GetHashCode(XLCellValue[] cells)
+            {
+                var hash = new HashCode();
+                foreach (var cell in cells)
+                    hash.Add(cell);
+                return hash.ToHashCode();
             }
         }
 

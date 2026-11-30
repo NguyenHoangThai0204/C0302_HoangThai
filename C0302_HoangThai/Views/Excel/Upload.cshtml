@@ -1,15 +1,15 @@
 ﻿@{
-    ViewData["Title"] = "Tách File Excel";
+    ViewData["Title"] = "Tách và gộp dòng Excel";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow">
+<div class="container-xl mt-5">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow" id="splitExcelCard">
 
                 @if (ViewBag.ZipPath != null)
                 {
-                    <div class="mb-3 d-flex gap-2">
+                    <div class="mb-3 d-flex gap-2" data-split-result>
                         <a href="@Url.Action("DownloadZip", "Excel", new { filePath = ViewBag.ZipPath })"
                            class="btn btn-success btn-lg flex-fill">
                             <i class="bi bi-download"></i> Tải về tất cả (@ViewBag.TotalFiles file)
@@ -27,18 +27,18 @@
 
                     @if (ViewBag.Error != null)
                     {
-                        <div class="alert alert-danger">
+                        <div class="alert alert-danger" data-split-result>
                             <i class="bi bi-exclamation-circle"></i> @ViewBag.Error
                         </div>
                     }
 
                     @if (ViewBag.Success != null)
                     {
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" data-split-result>
                             <i class="bi bi-check-circle"></i> @ViewBag.Success
                         </div>
 
-                        <div class="mb-3">
+                        <div class="mb-3" data-split-result>
                             <a href="@Url.Action("DownloadZip", "Excel", new { filePath = ViewBag.ZipPath })"
                                class="btn btn-success btn-lg">
                                 <i class="bi bi-download"></i> Tải về tất cả (@ViewBag.TotalFiles file)
@@ -47,8 +47,8 @@
 
                         @if (ViewBag.Files != null)
                         {
-                            <h5>Danh sách file:</h5>
-                            <div class="list-group">
+                            <h5 data-split-result>Danh sách file:</h5>
+                            <div class="list-group" data-split-result>
                                 @foreach (var file in ViewBag.Files)
                                 {
                                     <div class="list-group-item">
@@ -125,26 +125,62 @@
                 </div>
             </div>
         </div>
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="bg-success text-white rounded-top text-center px-3 py-2">
+                    <h3 class="mb-0"><i class="bi bi-file-earmark-excel"></i> Gộp dòng và tính tổng</h3>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.SumError != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <i class="bi bi-exclamation-circle"></i> @ViewBag.SumError
+                        </div>
+                    }
+
+                    <form method="post" enctype="multipart/form-data" asp-action="SumRows" asp-controller="Excel" class="mt-4">
+                        <div class="mb-3">
+                            <label for="sumFile" class="form-label">Chọn file Excel</label>
+                            <input type="file" class="form-control" id="sumFile" name="sumFile" accept=".xlsx" required>
+                            <div class="form-text">Dùng trang tính đầu tiên, với tiêu đề ở hàng 1.</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-7 mb-3">
+                                <label for="groupColumns" class="form-label">Cột nối từ</label>
+                                <input type="text" class="form-control" id="groupColumns" name="groupColumns"
+                                       value="@ViewBag.GroupColumns" placeholder="A&amp;B&amp;C" required aria-describedby="groupColumnsHelp">
+                                <div class="form-text" id="groupColumnsHelp">Các dòng chỉ được gộp khi giá trị ở từng cột đã chọn đều trùng khớp.</div>
+                            </div>
+                            <div class="col-sm-5 mb-3">
+                                <label for="sumColumn" class="form-label">Cột cần sum</label>
+                                <input type="text" class="form-control" id="sumColumn" name="sumColumn"
+                                       value="@ViewBag.SumColumn" placeholder="C" required aria-describedby="sumColumnHelp">
+                                <div class="form-text" id="sumColumnHelp">Nhập một cột chứa số. Ô trống được tính là 0.</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-download"></i> Gộp dòng và tải Excel
+                        </button>
+                    </form>
+
+                    <p class="small mt-4 mb-0">Với file BOM mẫu, nhập <strong>A&amp;B</strong> để nhóm theo Link và Component, rồi nhập <strong>C</strong> để cộng Comp_Qty. Kết quả giữ dòng đầu của mỗi nhóm và ghi tổng vào cột đã chọn.</p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
 @section Scripts {
     <script>
         function clearForm() {
-            // Reset form về giá trị mặc định
-            const form = document.querySelector('form');
-            form.reset();
+            const card = document.getElementById('splitExcelCard');
+            card.querySelector('form').reset();
             document.getElementById('headerRow').value = 1;
             document.getElementById('startRow').value = 2;
             document.getElementById('splitColumn').value = 'A';
-            document.getElementById('filePreview')?.classList.add('d-none');
-
-            // Xóa các thông báo
-            document.querySelectorAll('.alert').forEach(el => el.remove());
-
-            // Xóa danh sách file
-            document.querySelector('.list-group')?.closest('div').remove();
-            document.querySelector('.mb-3.d-flex')?.remove();
+            card.querySelectorAll('[data-split-result]').forEach(element => element.remove());
         }
     </script>
 }
