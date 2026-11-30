@@ -254,7 +254,7 @@ namespace C0302_HoangThai.Controllers.C0302
                         return keyColumns.Select(column => row.Cell(column).Value).ToArray();
                     },
                     new ExcelRowKeyComparer());
-                var totals = new List<(int RowNumber, double Total)>();
+                var totals = new Dictionary<int, double>();
                 var duplicateRows = new List<int>();
                 int summedRows = 0;
 
@@ -280,24 +280,34 @@ namespace C0302_HoangThai.Controllers.C0302
                         return SumRowsError($"Tổng của nhóm tại hàng {firstRow} vượt phạm vi số của Excel.");
 
                     if (group.Skip(1).Any())
-                        totals.Add((firstRow, total));
+                        totals.Add(firstRow, total);
                 }
 
                 // Đọc mọi khóa và giá trị trước khi sửa ô hoặc đổi số hàng.
                 Report(78, "Đang ghi tổng vào các dòng giữ lại…");
-                foreach (var (rowNumber, total) in totals)
-                    sheet.Cell(rowNumber, totalColumn).Value = total;
-
-                int deletedRows = 0;
-                foreach (int rowNumber in duplicateRows.OrderByDescending(rowNumber => rowNumber))
+                using var output = new MemoryStream();
+                int lastRow = rows.Max(row => row.RowNumber());
+                duplicateRows.Sort();
+                input.Position = 0;
+                if (duplicateRows.Count == 0 || !ExcelRowCompaction.TryWrite(input, output, totalColumn,
+                    totals, duplicateRows, rowNumber => Report(79 + 13 * Math.Min(rowNumber, lastRow) / lastRow,
+                        "Đang ghi các dòng giữ lại…")))
                 {
-                    Report(79 + 13 * deletedRows++ / duplicateRows.Count, "Đang bỏ các dòng đã gộp…");
-                    sheet.Row(rowNumber).Delete();
+                    input.Position = 0;
+                    output.SetLength(0);
+                    foreach (var (rowNumber, total) in totals)
+                        sheet.Cell(rowNumber, totalColumn).Value = total;
+
+                    for (int i = duplicateRows.Count - 1; i >= 0; i--)
+                    {
+                        Report(79 + 13 * (duplicateRows.Count - 1 - i) / duplicateRows.Count, "Đang bỏ các dòng đã gộp…");
+                        sheet.Row(duplicateRows[i]).Delete();
+                    }
+
+                    Report(94, "Đang lưu file Excel kết quả…");
+                    workbook.SaveAs(output);
                 }
 
-                Report(94, "Đang lưu file Excel kết quả…");
-                using var output = new MemoryStream();
-                workbook.SaveAs(output);
                 var fileName = $"{Path.GetFileNameWithoutExtension(sumFile.FileName)}_sum.xlsx";
                 Report(98, "Đang chuyển file kết quả về trình duyệt…");
                 return File(output.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
