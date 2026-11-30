@@ -131,14 +131,10 @@
                     <h3 class="mb-0"><i class="bi bi-file-earmark-excel"></i> Gộp dòng và tính tổng</h3>
                 </div>
                 <div class="card-body">
-                    @if (ViewBag.SumError != null)
-                    {
-                        <div class="alert alert-danger" role="alert">
-                            <i class="bi bi-exclamation-circle"></i> @ViewBag.SumError
-                        </div>
-                    }
+                    <div id="sumRowsError" class="alert alert-danger @(ViewBag.SumError == null ? "d-none" : "")" role="alert">@ViewBag.SumError</div>
 
-                    <form method="post" enctype="multipart/form-data" asp-action="SumRows" asp-controller="Excel" class="mt-4">
+                    <form method="post" enctype="multipart/form-data" asp-action="SumRows" asp-controller="Excel" class="mt-4"
+                          id="sumRowsForm" data-progress-url="@Url.Action("SumRowsProgress", "Excel")">
                         <div class="mb-3">
                             <label for="sumFile" class="form-label">Chọn file Excel</label>
                             <input type="file" class="form-control" id="sumFile" name="sumFile" accept=".xlsx" required>
@@ -165,6 +161,15 @@
                         </button>
                     </form>
 
+                    <div id="sumRowsProgressPanel" class="mt-3" hidden>
+                        <div class="d-flex justify-content-between gap-2 small">
+                            <span id="sumRowsProgressStatus" role="status"></span>
+                            <span id="sumRowsPercent" class="fw-bold" aria-hidden="true">0%</span>
+                        </div>
+                        <progress id="sumRowsProgress" class="w-100" max="100" value="0" aria-label="Tiến trình gộp dòng Excel"></progress>
+                        <a id="sumRowsDownload" class="btn btn-outline-success btn-sm mt-2 d-none" download>Tải lại file Excel</a>
+                    </div>
+
                     <p class="small mt-4 mb-0">Với file BOM mẫu, nhập <strong>A&amp;B</strong> để nhóm theo Link và Component, rồi nhập <strong>C</strong> để cộng Comp_Qty. Kết quả giữ dòng đầu của mỗi nhóm và ghi tổng vào cột đã chọn.</p>
                 </div>
             </div>
@@ -173,6 +178,7 @@
 </div>
 
 @section Scripts {
+    <script type="module" src="~/dist/js/J0302/excel-sum-progress.js" asp-append-version="true"></script>
     <script>
         function clearForm() {
             const card = document.getElementById('splitExcelCard');

@@ -1,6 +1,7 @@
 using C0302_HoangThai.Service.S0302;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Caching.Memory;
 using ClosedXML.Excel;
 using System;
 using System.IO;
@@ -10,7 +11,7 @@ using System.IO.Compression;
 
 namespace C0302_HoangThai.Controllers.C0302
 {
-    public class ExcelController(SpreadsheetDownloads downloads, ILogger<ExcelController> logger) : Controller
+    public class ExcelController(SpreadsheetDownloads downloads, ILogger<ExcelController> logger, IMemoryCache cache) : Controller
     {
         // GET: Excel/Upload
         [HttpGet]
@@ -179,6 +180,18 @@ namespace C0302_HoangThai.Controllers.C0302
         {
             ViewBag.GroupColumns = groupColumns;
             ViewBag.SumColumn = sumColumn;
+            var progressKey = Guid.TryParseExact(Request.Headers["X-Excel-Sum-Id"].ToString(), "N", out var id)
+                ? SumProgressKey(id)
+                : null;
+
+            IActionResult SumRowsError(string message)
+            {
+                if (progressKey is not null)
+                    return BadRequest(new { message });
+
+                ViewBag.SumError = message;
+                return View(nameof(Upload));
+            }
 
             if (sumFile is null || sumFile.Length == 0)
                 return SumRowsError("Vui lòng chọn file Excel có dữ liệu.");
@@ -194,8 +207,30 @@ namespace C0302_HoangThai.Controllers.C0302
             if (totalColumn == 0)
                 return SumRowsError("Nhập một cột cần sum, ví dụ C.");
 
+            if (progressKey is not null)
+            {
+                Response.OnCompleted(() =>
+                {
+                    cache.Remove(progressKey);
+                    return Task.CompletedTask;
+                });
+            }
+
+            var aborted = HttpContext.RequestAborted;
+            int lastPercent = 0;
+            void Report(int percent, string message)
+            {
+                aborted.ThrowIfCancellationRequested();
+                if (progressKey is null || percent == lastPercent)
+                    return;
+
+                cache.Set(progressKey, new SumProgress(percent, message), TimeSpan.FromMinutes(10));
+                lastPercent = percent;
+            }
+
             try
             {
+                Report(40, "Đang mở file Excel…");
                 using var input = sumFile.OpenReadStream();
                 using var workbook = new XLWorkbook(input);
                 var sheet = workbook.Worksheets.FirstOrDefault();
@@ -206,15 +241,22 @@ namespace C0302_HoangThai.Controllers.C0302
                 if (totalColumn > lastColumn.ColumnNumber() || keyColumns.Any(column => column > lastColumn.ColumnNumber()))
                     return SumRowsError($"Cột đã nhập vượt quá cột cuối có dữ liệu ({lastColumn.ColumnLetter()}).");
 
+                Report(47, "Đang đọc các dòng dữ liệu…");
                 var rows = sheet.RowsUsed().Where(row => row.RowNumber() > 1).ToList();
                 if (rows.Count == 0)
                     return SumRowsError("Không có dữ liệu từ hàng 2 trở đi.");
 
+                int groupedRows = 0;
                 var groups = rows.GroupBy(
-                    row => keyColumns.Select(column => row.Cell(column).Value).ToArray(),
+                    row =>
+                    {
+                        Report(50 + 14 * groupedRows++ / rows.Count, "Đang so khớp các dòng…");
+                        return keyColumns.Select(column => row.Cell(column).Value).ToArray();
+                    },
                     new ExcelRowKeyComparer());
                 var totals = new List<(int RowNumber, double Total)>();
                 var duplicateRows = new List<int>();
+                int summedRows = 0;
 
                 foreach (var group in groups)
                 {
@@ -222,6 +264,7 @@ namespace C0302_HoangThai.Controllers.C0302
                     double total = 0;
                     foreach (var row in group)
                     {
+                        Report(65 + 12 * summedRows++ / rows.Count, "Đang cộng giá trị trong từng nhóm…");
                         var cell = row.Cell(totalColumn);
                         var value = cell.Value;
                         if (value.IsNumber)
@@ -241,16 +284,27 @@ namespace C0302_HoangThai.Controllers.C0302
                 }
 
                 // Đọc mọi khóa và giá trị trước khi sửa ô hoặc đổi số hàng.
+                Report(78, "Đang ghi tổng vào các dòng giữ lại…");
                 foreach (var (rowNumber, total) in totals)
                     sheet.Cell(rowNumber, totalColumn).Value = total;
 
+                int deletedRows = 0;
                 foreach (int rowNumber in duplicateRows.OrderByDescending(rowNumber => rowNumber))
+                {
+                    Report(79 + 13 * deletedRows++ / duplicateRows.Count, "Đang bỏ các dòng đã gộp…");
                     sheet.Row(rowNumber).Delete();
+                }
 
+                Report(94, "Đang lưu file Excel kết quả…");
                 using var output = new MemoryStream();
                 workbook.SaveAs(output);
                 var fileName = $"{Path.GetFileNameWithoutExtension(sumFile.FileName)}_sum.xlsx";
+                Report(98, "Đang chuyển file kết quả về trình duyệt…");
                 return File(output.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+            }
+            catch (OperationCanceledException) when (aborted.IsCancellationRequested)
+            {
+                return new EmptyResult();
             }
             catch (Exception ex)
             {
@@ -259,11 +313,17 @@ namespace C0302_HoangThai.Controllers.C0302
             }
         }
 
-        private IActionResult SumRowsError(string message)
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public IActionResult SumRowsProgress(Guid id)
         {
-            ViewBag.SumError = message;
-            return View(nameof(Upload));
+            var progress = cache.Get<SumProgress>(SumProgressKey(id));
+            return progress is null ? NoContent() : Ok(progress);
         }
+
+        private static string SumProgressKey(Guid id) => $"Excel.SumRows:{id:N}";
+
+        private sealed record SumProgress(int Percent, string Message);
 
         private static int GetColumnNumber(string input)
         {
