@@ -146,7 +146,7 @@
                         <label class="form-label" for="study-word-set">Bộ từ vựng</label>
                         <select class="form-select" id="study-word-set"></select>
                     </div>
-                    <p class="study-note">Điền từ theo mẫu. Chỉ chấm tiếng Anh.</p>
+                    <p class="study-note">Nhập tiếng Anh và nghĩa tiếng Việt theo mẫu.</p>
                 </div>
                 <form id="study-word-form" novalidate>
                     <div class="study-word-entry" id="study-word-results">
@@ -159,7 +159,7 @@
                                 </div>
                             }
                         </dl>
-                        <dl class="study-details study-hints study-word-hints" aria-label="Thông tin từ vựng">
+                        <dl class="study-details study-hints study-word-pair study-word-hints" aria-label="Thông tin từ vựng">
                             @foreach (var column in columns.Skip(2))
                             {
                                 <div>
@@ -175,14 +175,13 @@
                                     <label class="form-label" for="study-word-answer-@column.Name">Nhập @column.Label</label>
                                     <input class="form-control" type="text" id="study-word-answer-@column.Name"
                                            lang="@(column.Name == "english" ? "en" : "vi")"
-                                           autocomplete="off" autocapitalize="off" spellcheck="false"
-                                           required="@(column.Name == "english")" />
+                                           autocomplete="off" autocapitalize="off" spellcheck="false" required />
                                 </div>
                             }
                         </div>
                     </div>
                     <div class="study-question-actions">
-                        <button class="btn btn-primary" id="study-word-submit" type="submit">Kiểm tra tiếng Anh</button>
+                        <button class="btn btn-primary" id="study-word-submit" type="submit">Kiểm tra đáp án</button>
                         <button class="btn btn-outline-secondary" id="study-word-toggle" type="button"
                                 aria-controls="study-word-example" aria-expanded="true">Ẩn dòng mẫu</button>
                         <button class="btn btn-primary" id="study-word-next-set" type="button" hidden>Bắt đầu bộ tiếp theo</button>

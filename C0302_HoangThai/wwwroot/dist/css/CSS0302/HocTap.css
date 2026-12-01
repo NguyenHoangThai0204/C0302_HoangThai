@@ -632,9 +632,9 @@
     background: var(--study-tint);
 }
 
-.study-word-hints {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: .75rem 1rem;
+.study-word-hints > :has([data-study-word-field="partOfSpeech"]) {
+    grid-column: 2;
+    grid-row: 1;
 }
 
 .study-word-inputs input[aria-invalid="true"] {

@@ -10,6 +10,10 @@
     const rapidGroup = 'Kiểm tra';
     const roleInputs = [...document.querySelectorAll('[data-study-field]')];
     const wordValues = document.querySelectorAll('[data-study-word-field]');
+    const wordInputs = {
+        english: byId('word-answer-english'),
+        meaning: byId('word-answer-meaning')
+    };
     const englishSearch = byId('search-english');
     const meaningSearch = byId('search-meaning');
     const fields = {
@@ -197,11 +201,11 @@
         for (const value of wordValues) {
             value.textContent = word?.[value.dataset.studyWordField] ?? '';
         }
-        const english = byId('word-answer-english');
-        english.value = '';
-        english.removeAttribute('aria-invalid');
-        byId('word-answer-meaning').value = '';
-        if (focusInput && word) english.focus();
+        for (const input of Object.values(wordInputs)) {
+            input.value = '';
+            input.removeAttribute('aria-invalid');
+        }
+        if (focusInput && word) wordInputs.english.focus();
     }
 
     function selectMode(nextMode) {
@@ -521,12 +525,21 @@
         const { words, answered } = wordPractice;
         const word = words[answered];
         if (mode !== 'words' || !word) return;
-        const input = byId('word-answer-english');
+        const { english, meaning } = wordInputs;
         const status = byId('word-status');
-        const answer = key(input.value);
-        if (answer !== key(word.english)) {
-            setFeedback(status, answer ? 'Tiếng Anh chưa đúng. Hãy nhập lại.' : 'Hãy nhập từ tiếng Anh.', 'error');
-            input.setAttribute('aria-invalid', 'true');
+        const englishAnswer = key(english.value);
+        const meaningAnswer = key(meaning.value);
+        const englishCorrect = englishAnswer === key(word.english);
+        const meaningCorrect = meaningKeys(word.meaning).includes(meaningAnswer);
+        english.setAttribute('aria-invalid', String(!englishCorrect));
+        meaning.setAttribute('aria-invalid', String(!meaningCorrect));
+
+        const errors = [];
+        if (!englishCorrect) errors.push(englishAnswer ? 'Tiếng Anh chưa đúng.' : 'Hãy nhập từ tiếng Anh.');
+        if (!meaningCorrect) errors.push(meaningAnswer ? 'Nghĩa tiếng Việt chưa đúng.' : 'Hãy nhập nghĩa tiếng Việt.');
+        if (errors.length) {
+            setFeedback(status, errors.join(' '), 'error');
+            const input = englishCorrect ? meaning : english;
             input.focus();
             input.select();
             return;
